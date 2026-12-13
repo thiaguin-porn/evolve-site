@@ -1,0 +1,3063 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVOLVE – Your Self Improvement Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            evolve: {
+              bg: '#07090d',
+              surface: '#0c1017',
+              card: '#121822',
+              elevated: '#18202e',
+              border: '#202938',
+              lime: '#a3e635',
+              limeDark: '#84cc16',
+              sky: '#38bdf8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #07090d;
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #07090d; }
+    ::-webkit-scrollbar-thumb { background: #202938; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    .svg-float { animation: floatPulse 2.6s ease-in-out infinite; }
+
+    .muscle-region {
+      cursor: pointer;
+      transition: fill 0.18s ease, stroke 0.18s ease, opacity 0.18s ease;
+    }
+    .muscle-region:hover { opacity: 0.9; filter: brightness(1.12); }
+
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 0.375rem;
+      border: 1.5px solid #334155;
+      background-color: #07090d;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .custom-check:checked {
+      background-color: #a3e635;
+      border-color: #a3e635;
+    }
+    .custom-check:checked::before {
+      content: "";
+      width: 0.62rem;
+      height: 0.62rem;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: #07090d;
+    }
+  </style>
+</head>
+<body class="bg-evolve-bg text-gray-100 min-h-screen antialiased selection:bg-evolve-lime selection:text-evolve-bg">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[80] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- AUTH & ONBOARDING SCREEN                                              -->
+  <!-- ===================================================================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[radial-gradient(ellipse_at_top,#132012_0%,#07090d_60%)]">
+    <div class="w-full max-w-4xl bg-evolve-surface border border-evolve-border rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 fade-in">
+
+      <!-- Brand Column -->
+      <div class="lg:col-span-5 bg-evolve-card border-b lg:border-b-0 lg:border-r border-evolve-border p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-evolve-bg border border-evolve-border mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-evolve-lime"></span>
+            <span class="font-mono text-xs tracking-wider uppercase text-evolve-lime font-semibold">EVOLVE OS • v2.4</span>
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white leading-tight">
+            EVOLVE <span class="text-evolve-lime block text-lg font-semibold mt-1">Your Self Improvement Platform</span>
+          </h1>
+          <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+            Treino físico com mapa anatômico interativo, alimentação equilibrada, GymFace (mandíbula e olhos), skincare, haircare e métricas reais de consistência.
+          </p>
+
+          <div class="mt-6 space-y-3 text-xs text-gray-300">
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-evolve-bg/80 border border-evolve-border">
+              <span class="w-6 h-6 rounded-lg bg-evolve-lime/15 text-evolve-lime flex items-center justify-center font-mono font-bold">01</span>
+              <span>Fitness & Nutrição com rotina semanal e timer de descanso</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-evolve-bg/80 border border-evolve-border">
+              <span class="w-6 h-6 rounded-lg bg-evolve-sky/15 text-evolve-sky flex items-center justify-center font-mono font-bold">02</span>
+              <span>GymFace (Jawline & Área dos Olhos) + Skincare por tipo de pele</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-evolve-bg/80 border border-evolve-border">
+              <span class="w-6 h-6 rounded-lg bg-evolve-lime/15 text-evolve-lime flex items-center justify-center font-mono font-bold">03</span>
+              <span>Haircare com Cronograma Capilar & Painel de Progresso</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-evolve-border text-[11px] text-gray-500">
+          Protótipo local: dados ficam neste navegador e não são sincronizados entre dispositivos. Não use senha importante. Conteúdo educativo, sem promessas médicas ou alterações ósseas.
+        </div>
+      </div>
+
+      <!-- Auth / Onboarding Form Column -->
+      <div class="lg:col-span-7 p-6 sm:p-8">
+        <!-- Mode Tabs -->
+        <div class="flex items-center justify-between gap-2 mb-6">
+          <div class="inline-flex p-1 rounded-2xl bg-evolve-bg border border-evolve-border">
+            <button type="button" id="btn-mode-login" onclick="switchAuthMode('login')" class="px-4 py-2 rounded-xl text-xs font-semibold transition bg-evolve-lime text-evolve-bg">
+              Entrar
+            </button>
+            <button type="button" id="btn-mode-register" onclick="switchAuthMode('register')" class="px-4 py-2 rounded-xl text-xs font-semibold transition text-gray-400 hover:text-white">
+              Criar Conta & Personalizar
+            </button>
+          </div>
+
+          <button type="button" onclick="enterDemoMode()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-evolve-sky/15 text-evolve-sky border border-evolve-sky/30 hover:bg-evolve-sky/25 transition cursor-pointer">
+            Entrar como Convidado / Demo
+          </button>
+        </div>
+
+        <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-xs text-red-300"></div>
+
+        <div class="mb-4 p-3 rounded-xl bg-evolve-sky/10 border border-evolve-sky/25 text-xs text-sky-200 leading-relaxed">Acesso demonstrativo: as contas e rotinas são armazenadas apenas neste navegador. Para publicar o site com contas reais, será necessário conectar um serviço seguro de autenticação e banco de dados.</div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div id="saved-accounts-box" class="hidden p-3 rounded-2xl bg-evolve-bg border border-evolve-border space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-evolve-lime font-semibold">Contas salvas neste navegador</span>
+              <span class="text-[11px] text-gray-500">Clique para preencher</span>
+            </div>
+            <div id="saved-accounts-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1.5">E-mail ou Nome de Usuário</label>
+            <input id="login-identifier" type="text" autocomplete="username" placeholder="ex: rafael@evolve.app ou Rafael" class="w-full px-3.5 py-2.5 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1.5">Senha</label>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime" />
+          </div>
+          <div class="flex items-center justify-between text-xs text-gray-400">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="login-remember-me" type="checkbox" checked class="custom-check" />
+              <span>Lembrar e-mail/usuário</span>
+            </label>
+            <span id="login-hint-text" class="text-[11px] text-gray-500"></span>
+          </div>
+          <div class="pt-1 flex flex-col sm:flex-row gap-3">
+            <button type="submit" class="flex-1 py-3 px-5 rounded-xl bg-evolve-lime hover:bg-evolve-limeDark text-evolve-bg font-bold text-sm transition cursor-pointer">
+              Acessar Plataforma
+            </button>
+            <button type="button" onclick="enterDemoMode()" class="py-3 px-4 rounded-xl bg-evolve-elevated hover:bg-evolve-border text-gray-200 font-semibold text-xs border border-evolve-border transition cursor-pointer">
+              Acesso Rápido Demo
+            </button>
+          </div>
+        </form>
+
+        <!-- REGISTER + PERSONALIZATION FORM -->
+        <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">Nome *</label>
+              <input id="reg-name" type="text" placeholder="Seu nome" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">E-mail *</label>
+              <input id="reg-email" type="email" placeholder="voce@email.com" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">Senha (mín. 6) *</label>
+              <input id="reg-password" type="password" placeholder="••••••" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">Idade *</label>
+              <input id="reg-age" type="number" min="13" max="95" placeholder="Sua idade" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">Nível de Experiência</label>
+              <select id="reg-level" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime">
+                <option value="Iniciante">Iniciante</option>
+                <option value="Intermediário" selected>Intermediário</option>
+                <option value="Avançado">Avançado</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">Equipamentos</label>
+              <select id="reg-equipment" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime">
+                <option value="Academia">Academia</option>
+                <option value="Casa">Casa (Halteres / Acessórios)</option>
+                <option value="Peso Corporal">Peso Corporal (Calistenia)</option>
+              </select>
+            </div>
+          </div>
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">Objetivo Pessoal</label>
+              <select id="reg-goal" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime">
+                <option value="Ganho de massa magra e força" selected>Ganho de massa magra e força</option>
+                <option value="Definição muscular e condicionamento">Definição muscular e condicionamento</option>
+                <option value="Saúde, postura e consistência diária">Saúde, postura e consistência diária</option>
+                <option value="Recomposições e energia no dia a dia">Recomposições e energia no dia a dia</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">Preferência Alimentar</label>
+              <select id="reg-diet" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime">
+                <option value="Equilibrada (Onívora)" selected>Equilibrada (Onívora)</option>
+                <option value="Vegetariana">Vegetariana</option>
+                <option value="Alta Proteína / Prática">Alta Proteína / Prática</option>
+                <option value="Base Vegetal">Base Vegetal</option>
+              </select>
+            </div>
+          </div>
+
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">Tipo de Pele (Skincare)</label>
+              <select id="reg-skin" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime">
+                <option value="Oleosa">Oleosa</option>
+                <option value="Mista" selected>Mista</option>
+                <option value="Seca">Seca</option>
+                <option value="Sensível">Sensível</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1">Tipo de Cabelo (Haircare)</label>
+              <select id="reg-hair" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white focus:outline-none focus:border-evolve-lime">
+                <option value="Liso">Liso</option>
+                <option value="Ondulado" selected>Ondulado</option>
+                <option value="Cacheado">Cacheado</option>
+                <option value="Crespo">Crespo</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1.5">Dias Disponíveis para Treinar</label>
+            <div id="reg-days-group" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <button type="submit" class="w-full py-3 px-5 rounded-xl bg-evolve-lime hover:bg-evolve-limeDark text-evolve-bg font-bold text-sm transition cursor-pointer">
+            Criar Conta & Gerar Rotina Personalizada
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION SHELL                                                -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-evolve-bg/90 backdrop-blur-md border-b border-evolve-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand & User Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-evolve-lime text-evolve-bg font-extrabold flex items-center justify-center text-base shrink-0">
+            E
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold tracking-tight text-white text-sm sm:text-base">EVOLVE</span>
+              <span id="header-streak-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-evolve-lime/15 text-evolve-lime border border-evolve-lime/30 font-semibold">
+                0d streak
+              </span>
+            </div>
+            <p id="header-user-meta" class="text-[11px] text-gray-400 truncate">Carregando perfil...</p>
+          </div>
+        </div>
+
+        <!-- Desktop Tab Navigation -->
+        <nav class="hidden md:flex items-center gap-1 bg-evolve-surface p-1 rounded-2xl border border-evolve-border">
+          <button type="button" data-tab="fitness" onclick="switchTab('fitness')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+            Fitness & Nutrition
+          </button>
+          <button type="button" data-tab="face" onclick="switchTab('face')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+            GymFace & Skincare
+          </button>
+          <button type="button" data-tab="hair" onclick="switchTab('hair')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+            Haircare
+          </button>
+          <button type="button" data-tab="progress" onclick="switchTab('progress')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+            Progresso
+          </button>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openProfileModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-evolve-card hover:bg-evolve-elevated text-gray-200 border border-evolve-border transition cursor-pointer">
+            Perfil & Ajustes
+          </button>
+          <button type="button" onclick="logoutUser()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-evolve-surface hover:bg-red-500/15 text-gray-400 hover:text-red-300 border border-evolve-border transition cursor-pointer">
+            Sair
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Navigation -->
+      <div class="flex md:hidden items-center gap-1.5 px-4 py-2 bg-evolve-surface border-t border-evolve-border overflow-x-auto">
+        <button type="button" data-tab="fitness" onclick="switchTab('fitness')" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+          Fitness & Nutrition
+        </button>
+        <button type="button" data-tab="face" onclick="switchTab('face')" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+          GymFace & Skincare
+        </button>
+        <button type="button" data-tab="hair" onclick="switchTab('hair')" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+          Haircare
+        </button>
+        <button type="button" data-tab="progress" onclick="switchTab('progress')" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+          Progresso
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8 pb-28">
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: FITNESS & NUTRITION                                        -->
+      <!-- ================================================================= -->
+      <section id="tab-fitness" class="tab-panel fade-in space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-evolve-lime">Pilar 01 • Força, Hipertrofia & Nutrição</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Fitness & Nutrition</h2>
+            <p id="fitness-profile-summary" class="text-xs sm:text-sm text-gray-400 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openProfileModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-evolve-card hover:bg-evolve-elevated text-evolve-lime border border-evolve-lime/30 transition cursor-pointer">
+              Editar Preferências de Treino
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-navigation inside Fitness & Nutrition -->
+        <div class="flex flex-wrap gap-2 border-b border-evolve-border pb-3">
+          <button type="button" id="fit-sub-exercises" onclick="switchFitnessSubtab('exercises')" class="px-4 py-2 rounded-xl text-xs font-bold bg-evolve-lime text-evolve-bg cursor-pointer">
+            Mapa Muscular & Exercícios
+          </button>
+          <button type="button" id="fit-sub-routine" onclick="switchFitnessSubtab('routine')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-evolve-card text-gray-300 hover:text-white border border-evolve-border cursor-pointer">
+            Rotina Semanal
+          </button>
+          <button type="button" id="fit-sub-nutrition" onclick="switchFitnessSubtab('nutrition')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-evolve-card text-gray-300 hover:text-white border border-evolve-border cursor-pointer">
+            Alimentação Equilibrada
+          </button>
+        </div>
+
+        <!-- SUBTAB 1A: MUSCLE MAP + EXERCISES -->
+        <div id="fitness-view-exercises" class="space-y-6">
+          <!-- Muscle Group Pills & Active Equipment Filter -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-evolve-surface border border-evolve-border rounded-2xl p-3.5">
+            <div id="muscle-filter-pills" class="flex flex-wrap gap-1.5"></div>
+            <div class="flex items-center gap-1.5 shrink-0 bg-evolve-bg p-1 rounded-xl border border-evolve-border self-start lg:self-auto">
+              <span class="font-mono text-[10px] uppercase text-gray-400 px-2">Modo:</span>
+              <button type="button" data-equip-filter="Peso Corporal" onclick="setActiveEquipmentFilter('Peso Corporal')" class="equip-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer">Peso Corporal</button>
+              <button type="button" data-equip-filter="Casa" onclick="setActiveEquipmentFilter('Casa')" class="equip-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer">Casa</button>
+              <button type="button" data-equip-filter="Academia" onclick="setActiveEquipmentFilter('Academia')" class="equip-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer">Academia</button>
+            </div>
+          </div>
+
+          <!-- Interactive Anatomical Map (Left) + Exercises List (Right) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-4 bg-evolve-card border border-evolve-border rounded-3xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-evolve-lime">Mapa Interativo</span>
+                  <h3 class="text-base font-bold text-white">Frente & Costas</h3>
+                </div>
+                <span id="selected-muscle-badge" class="font-mono text-xs px-2.5 py-1 rounded-xl bg-evolve-lime/15 text-evolve-lime border border-evolve-lime/30 font-bold">
+                  Peito
+                </span>
+              </div>
+              <p class="text-xs text-gray-400">Clique em uma região do corpo ou nos botões acima para filtrar os exercícios e ver a biomecânica.</p>
+
+              <div class="grid grid-cols-2 gap-3 bg-evolve-bg border border-evolve-border rounded-2xl p-3">
+                <!-- Front Body SVG -->
+                <div class="flex flex-col items-center">
+                  <span class="font-mono text-[10px] text-gray-400 mb-1">FRENTE</span>
+                  <svg viewBox="0 0 120 240" class="w-full max-w-[130px] h-auto select-none">
+                    <!-- Head & Neck -->
+                    <circle cx="60" cy="22" r="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                    <rect x="55" y="34" width="10" height="8" rx="3" fill="#1e293b"/>
+                    <!-- Full Body outer indicator -->
+                    <path d="M36,44 Q60,39 84,44 L92,82 L78,125 L82,226 L64,226 L60,148 L56,226 L38,226 L42,125 L28,82 Z"
+                      fill="#111827" stroke="#334155" stroke-width="1.5" class="muscle-region" data-muscle="Corpo Inteiro" onclick="selectMuscleGroup('Corpo Inteiro')"/>
+                    <!-- Peito -->
+                    <path d="M40,46 Q60,44 60,54 L60,72 L41,69 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Peito" onclick="selectMuscleGroup('Peito')"/>
+                    <path d="M80,46 Q60,44 60,54 L60,72 L79,69 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Peito" onclick="selectMuscleGroup('Peito')"/>
+                    <!-- Ombros -->
+                    <ellipse cx="34" cy="52" rx="7" ry="10" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Ombros" onclick="selectMuscleGroup('Ombros')"/>
+                    <ellipse cx="86" cy="52" rx="7" ry="10" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Ombros" onclick="selectMuscleGroup('Ombros')"/>
+                    <!-- Bíceps -->
+                    <rect x="25" y="64" width="9" ry="4" height="22" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Bíceps" onclick="selectMuscleGroup('Bíceps')"/>
+                    <rect x="86" y="64" width="9" ry="4" height="22" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Bíceps" onclick="selectMuscleGroup('Bíceps')"/>
+                    <!-- Abdômen -->
+                    <rect x="47" y="74" width="26" height="44" rx="6" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Abdômen" onclick="selectMuscleGroup('Abdômen')"/>
+                    <!-- Pernas -->
+                    <rect x="41" y="124" width="16" height="62" rx="6" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Pernas" onclick="selectMuscleGroup('Pernas')"/>
+                    <rect x="63" y="124" width="16" height="62" rx="6" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Pernas" onclick="selectMuscleGroup('Pernas')"/>
+                    <!-- Panturrilhas -->
+                    <rect x="43" y="190" width="13" height="32" rx="5" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Panturrilhas" onclick="selectMuscleGroup('Panturrilhas')"/>
+                    <rect x="64" y="190" width="13" height="32" rx="5" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Panturrilhas" onclick="selectMuscleGroup('Panturrilhas')"/>
+                  </svg>
+                </div>
+
+                <!-- Back Body SVG -->
+                <div class="flex flex-col items-center">
+                  <span class="font-mono text-[10px] text-gray-400 mb-1">COSTAS</span>
+                  <svg viewBox="0 0 120 240" class="w-full max-w-[130px] h-auto select-none">
+                    <circle cx="60" cy="22" r="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                    <rect x="55" y="34" width="10" height="8" rx="3" fill="#1e293b"/>
+                    <path d="M36,44 Q60,39 84,44 L92,82 L78,125 L82,226 L64,226 L60,148 L56,226 L38,226 L42,125 L28,82 Z"
+                      fill="#111827" stroke="#334155" stroke-width="1.5" class="muscle-region" data-muscle="Corpo Inteiro" onclick="selectMuscleGroup('Corpo Inteiro')"/>
+                    <!-- Costas -->
+                    <path d="M39,46 L81,46 L74,108 L60,114 L46,108 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Costas" onclick="selectMuscleGroup('Costas')"/>
+                    <!-- Ombros posterior -->
+                    <ellipse cx="34" cy="52" rx="7" ry="10" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Ombros" onclick="selectMuscleGroup('Ombros')"/>
+                    <ellipse cx="86" cy="52" rx="7" ry="10" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Ombros" onclick="selectMuscleGroup('Ombros')"/>
+                    <!-- Tríceps -->
+                    <rect x="25" y="64" width="9" rx="4" height="22" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Tríceps" onclick="selectMuscleGroup('Tríceps')"/>
+                    <rect x="86" y="64" width="9" rx="4" height="22" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Tríceps" onclick="selectMuscleGroup('Tríceps')"/>
+                    <!-- Pernas posterior / glúteos -->
+                    <rect x="41" y="124" width="16" height="62" rx="6" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Pernas" onclick="selectMuscleGroup('Pernas')"/>
+                    <rect x="63" y="124" width="16" height="62" rx="6" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Pernas" onclick="selectMuscleGroup('Pernas')"/>
+                    <!-- Panturrilhas posterior -->
+                    <rect x="43" y="190" width="13" height="32" rx="5" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Panturrilhas" onclick="selectMuscleGroup('Panturrilhas')"/>
+                    <rect x="64" y="190" width="13" height="32" rx="5" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" class="muscle-region" data-muscle="Panturrilhas" onclick="selectMuscleGroup('Panturrilhas')"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Prescription Banner + Exercises -->
+            <div class="lg:col-span-8 space-y-4">
+              <div class="bg-evolve-card border border-evolve-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[10px] uppercase text-evolve-sky">Prescrição para seu Nível & Modo</span>
+                  <p id="exercises-level-prescription" class="text-xs sm:text-sm font-bold text-white mt-0.5"></p>
+                </div>
+                <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-evolve-bg border border-evolve-border text-gray-300 self-start sm:self-auto">
+                  Clique no tempo para usar o Timer
+                </span>
+              </div>
+              <div id="exercises-list-container" class="space-y-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 1B: WEEKLY ROUTINE -->
+        <div id="fitness-view-routine" class="hidden space-y-5">
+          <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase text-evolve-lime">Organização Semanal</span>
+              <h3 class="text-lg font-bold text-white mt-0.5">Rotina de Treinos por Dia da Semana</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Marque os exercícios concluídos, alterne dias de descanso ou adicione novos exercícios do mapa muscular.</p>
+            </div>
+            <button type="button" onclick="regenerateRoutineFromProfile()" class="px-4 py-2.5 rounded-xl bg-evolve-lime hover:bg-evolve-limeDark text-evolve-bg font-bold text-xs transition cursor-pointer shrink-0">
+              Regenerar pelo Perfil
+            </button>
+          </div>
+          <div id="weekly-routine-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- SUBTAB 1C: BALANCED NUTRITION -->
+        <div id="fitness-view-nutrition" class="hidden space-y-6">
+          <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5">
+            <span class="font-mono text-[11px] uppercase text-evolve-lime">Alimentação Equilibrada</span>
+            <h3 class="text-lg font-bold text-white mt-0.5">Sugestões de Refeições Simples & Acessíveis</h3>
+            <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+              Opções adaptadas à sua preferência alimentar para sustentar treinos e recuperação muscular sem dietas restritivas ou promessas milagrosas.
+            </p>
+          </div>
+
+          <div id="nutrition-meals-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-3">
+              <h3 class="text-base font-bold text-white">Recuperação Muscular & Desempenho</h3>
+              <div id="nutrition-recovery-list" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-3">
+              <h3 class="text-base font-bold text-white">Macronutrientes, Vitaminas & Minerais</h3>
+              <div id="nutrition-macros-list" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: GYMFACE & SKINCARE                                         -->
+      <!-- ================================================================= -->
+      <section id="tab-face" class="tab-panel fade-in hidden space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-evolve-sky">Pilar 02 • Jawline, Área dos Olhos & Pele</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">GymFace & Skincare</h2>
+            <p id="face-profile-summary" class="text-xs sm:text-sm text-gray-400 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="face-sub-gymface" onclick="switchFaceSubtab('gymface')" class="px-4 py-2 rounded-xl text-xs font-bold bg-evolve-lime text-evolve-bg cursor-pointer">
+              GymFace (Jawline & Olhos)
+            </button>
+            <button type="button" id="face-sub-skincare" onclick="switchFaceSubtab('skincare')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-evolve-card text-gray-300 hover:text-white border border-evolve-border cursor-pointer">
+              Rotina de Skincare
+            </button>
+          </div>
+        </div>
+
+        <div id="face-view-gymface" class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-evolve-border pb-3">
+                <div>
+                  <span class="font-mono text-[11px] uppercase text-evolve-lime">Linha da Mandíbula & Pescoço</span>
+                  <h3 class="text-lg font-bold text-white">Rotina Jawline & Postura Cervical</h3>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-evolve-bg border border-evolve-border text-evolve-lime">4 etapas</span>
+              </div>
+              <div id="gymface-jawline-list" class="space-y-3"></div>
+            </div>
+
+            <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-evolve-border pb-3">
+                <div>
+                  <span class="font-mono text-[11px] uppercase text-evolve-sky">Região Periorbital & Têmporas</span>
+                  <h3 class="text-lg font-bold text-white">Rotina Área dos Olhos & Descanso Visual</h3>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-evolve-bg border border-evolve-border text-evolve-sky">4 etapas</span>
+              </div>
+              <div id="gymface-eyes-list" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-3">
+              <h3 class="text-base font-bold text-white">Hábitos Diários & Higiene Facial</h3>
+              <div id="gymface-habits-list" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-3">
+              <h3 class="text-base font-bold text-white">Mitos e Verdades sobre Exercícios Faciais</h3>
+              <div id="gymface-myths-list" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="face-view-skincare" class="hidden space-y-6">
+          <div id="skincare-guide-banner" class="bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white">Morning Routine</h3>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-evolve-lime/15 text-evolve-lime font-semibold">Manhã</span>
+              </div>
+              <div id="skincare-morning-list" class="space-y-2.5"></div>
+            </div>
+
+            <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white">Night Routine</h3>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-evolve-sky/15 text-evolve-sky font-semibold">Noite</span>
+              </div>
+              <div id="skincare-night-list" class="space-y-2.5"></div>
+            </div>
+
+            <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white">Weekly Care</h3>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-evolve-elevated text-gray-200 font-semibold">Semanal</span>
+              </div>
+              <div id="skincare-weekly-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: HAIRCARE                                                   -->
+      <!-- ================================================================= -->
+      <section id="tab-hair" class="tab-panel fade-in hidden space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-evolve-lime">Pilar 03 • Saúde & Cronograma Capilar</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Haircare</h2>
+            <p id="hair-profile-summary" class="text-xs sm:text-sm text-gray-400 mt-1"></p>
+          </div>
+          <div id="hair-type-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="hair-overview-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] uppercase text-evolve-sky">Organização de 4 Semanas</span>
+              <h3 class="text-lg font-bold text-white mt-0.5">Cronograma Capilar Personalizável</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Marque cada etapa de Hidratação, Nutrição ou Reconstrução conforme sua rotina.</p>
+            </div>
+            <button type="button" onclick="resetHairScheduleChecks()" class="px-3.5 py-2 rounded-xl bg-evolve-bg hover:bg-evolve-elevated border border-evolve-border text-xs font-semibold text-gray-300 cursor-pointer self-start sm:self-auto">
+              Limpar Marcações
+            </button>
+          </div>
+          <div id="hair-schedule-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: PROGRESSO                                                  -->
+      <!-- ================================================================= -->
+      <section id="tab-progress" class="tab-panel fade-in hidden space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-evolve-lime">Pilar 04 • Consistência & Métricas</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Painel de Progresso</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">Acompanhe sua sequência de dias, tarefas concluídas, calendário mensal e histórico.</p>
+          </div>
+          <button type="button" onclick="markTodayQuickCheckin()" class="px-4 py-2.5 rounded-xl bg-evolve-lime hover:bg-evolve-limeDark text-evolve-bg font-bold text-xs transition cursor-pointer self-start md:self-auto">
+            Registrar Check-in de Hoje
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-evolve-card border border-evolve-border rounded-3xl p-4 sm:p-5">
+            <span class="font-mono text-[10px] uppercase text-evolve-lime">Sequência Atual</span>
+            <div id="kpi-streak" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0 dias</div>
+            <p class="text-[11px] text-gray-400 mt-1">Dias consecutivos ativos</p>
+          </div>
+          <div class="bg-evolve-card border border-evolve-border rounded-3xl p-4 sm:p-5">
+            <span class="font-mono text-[10px] uppercase text-evolve-sky">Concluído Hoje</span>
+            <div id="kpi-today-tasks" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div>
+            <p class="text-[11px] text-gray-400 mt-1">Hábitos & rotinas marcados</p>
+          </div>
+          <div class="bg-evolve-card border border-evolve-border rounded-3xl p-4 sm:p-5">
+            <span class="font-mono text-[10px] uppercase text-evolve-lime">Média 7 Dias</span>
+            <div id="kpi-weekly-avg" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0%</div>
+            <p class="text-[11px] text-gray-400 mt-1">Consistência semanal</p>
+          </div>
+          <div class="bg-evolve-card border border-evolve-border rounded-3xl p-4 sm:p-5">
+            <span class="font-mono text-[10px] uppercase text-evolve-sky">Total Registrado</span>
+            <div id="kpi-total-logs" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div>
+            <p class="text-[11px] text-gray-400 mt-1">Ações acumuladas</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[11px] uppercase text-evolve-lime">Últimos 7 Dias</span>
+                <h3 class="text-base font-bold text-white">Gráfico de Consistência Semanal</h3>
+              </div>
+              <span class="font-mono text-xs text-gray-400">Meta: 5 ações/dia</span>
+            </div>
+            <div id="weekly-chart-container" class="h-44 flex items-end justify-between gap-2 pt-4 pb-2 px-2 rounded-2xl bg-evolve-bg border border-evolve-border"></div>
+            <div id="pillars-progress-bars" class="space-y-3 pt-2"></div>
+          </div>
+
+          <div class="lg:col-span-6 bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[11px] uppercase text-evolve-sky">Calendário Interativo</span>
+                <h3 id="calendar-month-label" class="text-base font-bold text-white">Calendário</h3>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changeCalendarMonth(-1)" class="px-2.5 py-1 rounded-xl bg-evolve-bg hover:bg-evolve-elevated border border-evolve-border text-xs text-gray-300 cursor-pointer">◀</button>
+                <button type="button" onclick="changeCalendarMonth(1)" class="px-2.5 py-1 rounded-xl bg-evolve-bg hover:bg-evolve-elevated border border-evolve-border text-xs text-gray-300 cursor-pointer">▶</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1 text-center font-mono text-[10px] text-gray-500">
+              <span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span>
+            </div>
+            <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+            <div id="calendar-selected-day-detail" class="p-3 rounded-2xl bg-evolve-bg border border-evolve-border text-xs"></div>
+          </div>
+        </div>
+
+        <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white">Histórico de Atividades</h3>
+            <span id="history-count-badge" class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-evolve-bg border border-evolve-border text-gray-300">0</span>
+          </div>
+          <div id="activity-history-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Rest Timer Bar -->
+    <div id="rest-timer-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-xl bg-evolve-card/95 backdrop-blur-md border border-evolve-border rounded-2xl px-4 py-2.5 shadow-2xl flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="timer-status-label" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-evolve-lime/15 text-evolve-lime border border-evolve-lime/30 font-bold shrink-0">
+          PRONTO
+        </span>
+        <span id="timer-display" class="font-mono text-base sm:text-lg font-extrabold text-white tracking-wider">
+          01:15
+        </span>
+        <div class="hidden sm:flex items-center gap-1">
+          <button type="button" onclick="setRestPreset(45)" class="px-2 py-1 rounded-lg bg-evolve-bg hover:bg-evolve-elevated border border-evolve-border font-mono text-[11px] text-gray-300 cursor-pointer">45s</button>
+          <button type="button" onclick="setRestPreset(60)" class="px-2 py-1 rounded-lg bg-evolve-bg hover:bg-evolve-elevated border border-evolve-border font-mono text-[11px] text-gray-300 cursor-pointer">60s</button>
+          <button type="button" onclick="setRestPreset(90)" class="px-2 py-1 rounded-lg bg-evolve-bg hover:bg-evolve-elevated border border-evolve-border font-mono text-[11px] text-gray-300 cursor-pointer">90s</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="timer-toggle-btn" onclick="toggleRestTimer()" class="px-3.5 py-1.5 rounded-xl bg-evolve-lime hover:bg-evolve-limeDark text-evolve-bg font-bold text-xs transition cursor-pointer">
+          Iniciar
+        </button>
+        <button type="button" onclick="resetRestTimer()" class="px-3 py-1.5 rounded-xl bg-evolve-bg hover:bg-evolve-elevated text-gray-300 border border-evolve-border font-semibold text-xs transition cursor-pointer">
+          Resetar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PROFILE MODAL                                                         -->
+  <!-- ===================================================================== -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl bg-evolve-card border border-evolve-border rounded-3xl p-6 space-y-4 max-h-[90vh] overflow-y-auto fade-in">
+      <div class="flex items-center justify-between border-b border-evolve-border pb-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase text-evolve-lime">Personalização</span>
+          <h3 class="text-lg font-bold text-white">Perfil & Preferências</h3>
+        </div>
+        <button type="button" onclick="closeProfileModal()" class="text-gray-400 hover:text-white text-sm px-2 py-1 cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="saveProfileModal(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Nome</label>
+            <input id="prof-name" type="text" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Idade</label>
+            <input id="prof-age" type="number" min="13" max="95" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Nível de Experiência</label>
+            <select id="prof-level" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white">
+              <option value="Iniciante">Iniciante</option>
+              <option value="Intermediário">Intermediário</option>
+              <option value="Avançado">Avançado</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Equipamentos Disponíveis</label>
+            <select id="prof-equipment" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white">
+              <option value="Academia">Academia</option>
+              <option value="Casa">Casa (Halteres / Acessórios)</option>
+              <option value="Peso Corporal">Peso Corporal (Calistenia)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Objetivo Pessoal</label>
+            <select id="prof-goal" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white">
+              <option value="Ganho de massa magra e força">Ganho de massa magra e força</option>
+              <option value="Definição muscular e condicionamento">Definição muscular e condicionamento</option>
+              <option value="Saúde, postura e consistência diária">Saúde, postura e consistência diária</option>
+              <option value="Recomposição e energia no dia a dia">Recomposição e energia no dia a dia</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Preferência Alimentar</label>
+            <select id="prof-diet" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white">
+              <option value="Equilibrada (Onívora)">Equilibrada (Onívora)</option>
+              <option value="Vegetariana">Vegetariana</option>
+              <option value="Alta Proteína / Prática">Alta Proteína / Prática</option>
+              <option value="Base Vegetal">Base Vegetal</option>
+              <option value="Sem restrições">Sem restrições</option>
+              <option value="Vegetariano">Vegetariano</option>
+              <option value="Vegano">Vegano</option>
+              <option value="Low Carb / Alto Proteico">Low Carb / Alto Proteico</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Tipo de Pele</label>
+            <select id="prof-skin" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white">
+              <option value="Oleosa">Oleosa</option>
+              <option value="Mista">Mista</option>
+              <option value="Seca">Seca</option>
+              <option value="Sensível">Sensível</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Tipo de Cabelo</label>
+            <select id="prof-hair" class="w-full px-3 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-sm text-white">
+              <option value="Liso">Liso</option>
+              <option value="Ondulado">Ondulado</option>
+              <option value="Cacheado">Cacheado</option>
+              <option value="Crespo">Crespo</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Dias Disponíveis para Treinar</label>
+          <div id="prof-days-group" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-evolve-border">
+          <button type="button" onclick="resetDemoOrLocalData()" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-semibold cursor-pointer">
+            Resetar Dados Locais
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeProfileModal()" class="px-4 py-2 rounded-xl bg-evolve-bg border border-evolve-border text-xs font-semibold text-gray-300 cursor-pointer">
+              Cancelar
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-evolve-lime hover:bg-evolve-limeDark text-evolve-bg font-bold text-xs cursor-pointer">
+              Salvar Preferências
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & PERSISTENT STATE                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      USERS: 'evolve_v2_users_db',
+      SESSION: 'evolve_v2_active_session',
+      REMEMBERED: 'evolve_v2_remembered_login'
+    };
+
+    const DAYS_OF_WEEK = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+    const MUSCLE_GROUPS = [
+      'Peito', 'Costas', 'Ombros', 'Bíceps', 'Tríceps',
+      'Abdômen', 'Pernas', 'Panturrilhas', 'Corpo Inteiro'
+    ];
+
+    const LEVEL_PRESCRIPTIONS = {
+      'Iniciante': { setsReps: '3 séries × 10–12 reps', rpe: 'RPE 7 (2–3 reps na reserva)' },
+      'Intermediário': { setsReps: '3–4 séries × 8–12 reps', rpe: 'RPE 8 (1–2 reps na reserva)' },
+      'Avançado': { setsReps: '4 séries × 6–12 reps (técnica controlada)', rpe: 'RPE 8–9 (1 rep na reserva)' }
+    };
+
+    // Helper to build detailed biomechanical execution SVG diagrams
+    function buildBiomechSvg({ mode = 'vertical', angleLabel = '90°', cueLabel = 'TRONCO FIRME', activeColor = '#a3e635', phase = 'push' }) {
+      const arrowMarker = `<defs><marker id="arr-${activeColor.replace('#','')}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${activeColor}"/></marker></defs>`;
+
+      if (mode === 'plank') {
+        return `<svg viewBox="0 0 180 96" class="w-full h-full select-none">
+          ${arrowMarker}
+          <rect x="6" y="6" width="168" height="84" rx="10" fill="#090d14" stroke="#1e293b"/>
+          <line x1="14" y1="74" x2="166" y2="74" stroke="#475569" stroke-width="2.5"/>
+          <text x="16" y="19" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">ALINHAMENTO CORE • ${angleLabel}</text>
+          <!-- Ghost start/end line -->
+          <line x1="42" y1="45" x2="136" y2="62" stroke="#334155" stroke-width="2" stroke-dasharray="3 3"/>
+          <!-- Active figure -->
+          <g class="svg-float">
+            <circle cx="136" cy="40" r="6.5" fill="#f8fafc"/>
+            <line x1="130" y1="45" x2="54" y2="56" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+            <!-- Highlighted core/muscle line -->
+            <line x1="108" y1="48" x2="66" y2="54" stroke="${activeColor}" stroke-width="6" stroke-linecap="round"/>
+            <!-- Support arm/leg -->
+            <polyline points="122,46 122,73 136,73" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="54" y1="56" x2="26" y2="73" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+            <!-- Motion arrow -->
+            <path d="M90,34 L90,44" stroke="${activeColor}" stroke-width="2" stroke-dasharray="2 2" marker-end="url(#arr-${activeColor.replace('#','')})"/>
+          </g>
+          <text x="16" y="85" fill="${activeColor}" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">${cueLabel}</text>
+        </svg>`;
+      }
+
+      if (mode === 'squat') {
+        return `<svg viewBox="0 0 180 96" class="w-full h-full select-none">
+          ${arrowMarker}
+          <rect x="6" y="6" width="168" height="84" rx="10" fill="#090d14" stroke="#1e293b"/>
+          <line x1="14" y1="78" x2="166" y2="78" stroke="#475569" stroke-width="2.5"/>
+          <text x="16" y="19" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">JOELHOS ALINHADOS • ${angleLabel}</text>
+          <!-- Standing ghost -->
+          <circle cx="52" cy="24" r="5.5" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <polyline points="52,30 52,54 52,77" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="2 2"/>
+          <!-- Active squat figure -->
+          <g class="svg-float">
+            <circle cx="106" cy="34" r="6" fill="#f8fafc"/>
+            <polyline points="104,40 84,56 108,58 102,77" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Highlighted leg/glute/quad -->
+            <line x1="84" y1="56" x2="108" y2="58" stroke="${activeColor}" stroke-width="6" stroke-linecap="round"/>
+            <line x1="108" y1="58" x2="102" y2="77" stroke="${activeColor}" stroke-width="5" stroke-linecap="round"/>
+            <!-- Descent & drive arrows -->
+            <path d="M62,25 Q82,25 96,32" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2.5 2" marker-end="url(#arr-${activeColor.replace('#','')})"/>
+            <path d="M128,68 L128,44" fill="none" stroke="${activeColor}" stroke-width="2" stroke-dasharray="2.5 2" marker-end="url(#arr-${activeColor.replace('#','')})"/>
+          </g>
+          <text x="16" y="88" fill="${activeColor}" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">${cueLabel}</text>
+        </svg>`;
+      }
+
+      if (mode === 'push') {
+        return `<svg viewBox="0 0 180 96" class="w-full h-full select-none">
+          ${arrowMarker}
+          <rect x="6" y="6" width="168" height="84" rx="10" fill="#090d14" stroke="#1e293b"/>
+          <line x1="14" y1="74" x2="166" y2="74" stroke="#475569" stroke-width="2.5"/>
+          <text x="16" y="19" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">COTOVELOS ~45° • ${angleLabel}</text>
+          <!-- Top position ghost -->
+          <line x1="40" y1="42" x2="126" y2="28" stroke="#334155" stroke-width="2" stroke-dasharray="3 3"/>
+          <!-- Lowered/active push figure -->
+          <g class="svg-float">
+            <circle cx="128" cy="46" r="6" fill="#f8fafc"/>
+            <line x1="122" y1="49" x2="40" y2="58" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Highlighted chest/tricep/shoulder zone -->
+            <circle cx="114" cy="50" r="6.5" fill="none" stroke="${activeColor}" stroke-width="2.5"/>
+            <polyline points="114,50 112,62 114,73" fill="none" stroke="${activeColor}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="40" y1="58" x2="22" y2="73" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+            <!-- Upward push arrow -->
+            <path d="M146,66 L146,40" fill="none" stroke="${activeColor}" stroke-width="2" stroke-dasharray="2.5 2" marker-end="url(#arr-${activeColor.replace('#','')})"/>
+          </g>
+          <text x="16" y="86" fill="${activeColor}" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">${cueLabel}</text>
+        </svg>`;
+      }
+
+      // Default vertical / arm / row / standing biomech diagram
+      return `<svg viewBox="0 0 180 96" class="w-full h-full select-none">
+        ${arrowMarker}
+        <rect x="6" y="6" width="168" height="84" rx="10" fill="#090d14" stroke="#1e293b"/>
+        <line x1="14" y1="78" x2="166" y2="78" stroke="#475569" stroke-width="2.5"/>
+        <text x="16" y="19" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">BIOMECÂNICA • ${angleLabel}</text>
+        <g class="svg-float">
+          <circle cx="76" cy="28" r="6" fill="#f8fafc"/>
+          <line x1="76" y1="34" x2="76" y2="58" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+          <polyline points="76,58 64,77" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+          <polyline points="76,58 88,77" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+          <!-- Active target zone & motion arc -->
+          <circle cx="76" cy="41" r="6" fill="none" stroke="${activeColor}" stroke-width="2.5"/>
+          <path d="M82,38 Q108,34 114,52" fill="none" stroke="${activeColor}" stroke-width="2.5" stroke-dasharray="2.5 2" marker-end="url(#arr-${activeColor.replace('#','')})"/>
+          <path d="M68,38 Q44,34 40,52" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2.5 2" marker-end="url(#arr-${activeColor.replace('#','')})"/>
+        </g>
+        <text x="16" y="88" fill="${activeColor}" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">${cueLabel}</text>
+      </svg>`;
+    }
+
+    // Strict equipment categorization:
+    // modes: array of 'Peso Corporal', 'Casa', 'Academia' where exercise can be performed without impossible gear.
+    // Specifically, pull-down / cable / barbell / dumbbell exercises NEVER include 'Peso Corporal' as primary equipment.
+    const EXERCISES_DB = [
+      // PEITO (5)
+      {
+        id: 'peito-1', muscle: 'Peito', name: 'Flexão de Braços Clássica (Push-Up)', modes: ['Peso Corporal', 'Casa', 'Academia'], equipLabel: 'Peso Corporal', rest: 60,
+        angleCue: 'Cotovelos ~45° • Core Rígido',
+        steps: ['Apoie as mãos um pouco além da largura dos ombros com dedos levemente abertos.', 'Mantenha glúteos, abdômen e pernas firmes em linha reta (sem deixar o quadril cair).', 'Desça o peito em direção ao solo controlando o ritmo e empurre estendendo os braços.'],
+        homeAlt: 'Para facilitar: apoie as mãos em banco/sofá ou joelhos no chão; para dificultar: eleve os pés.',
+        svg: buildBiomechSvg({ mode: 'push', angleLabel: '45°', cueLabel: 'TRONCO EM BLOCO • PEITO NO SOLO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'peito-2', muscle: 'Peito', name: 'Flexão Inclinada nas Mãos (Banco / Parede / Sofá)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal / Casa', rest: 60,
+        angleCue: 'Ângulo Progressivo • Escápulas Estáveis',
+        steps: ['Apoie as mãos em uma superfície firme e elevada (quanto mais alta, mais leve).', 'Afaste os pés até alinhar tornozelos, quadril, ombros e cabeça.', 'Desça controlando o movimento e empurre sem elevar os ombros às orelhas.'],
+        homeAlt: 'Pode ser feita em bancada, sofá firme ou até na parede para iniciantes.',
+        svg: buildBiomechSvg({ mode: 'push', angleLabel: '30°', cueLabel: 'PROGRESSÃO SEGURA • SEM QUADRIL CAÍDO', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'peito-3', muscle: 'Peito', name: 'Flexão Declinada (Pés Elevados)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal / Casa', rest: 60,
+        angleCue: 'Ênfase Peitoral Superior • Core Firme',
+        steps: ['Apoie os pés em um banco, cadeira firme ou sofá e as mãos no solo.', 'Mantenha o abdômen contraído para não arquear a lombar na descida.', 'Desça até próxima amplitude confortável e empurre de volta.'],
+        homeAlt: 'Utiliza apenas o peso do corpo com elevação dos pés.',
+        svg: buildBiomechSvg({ mode: 'push', angleLabel: '45°', cueLabel: 'PÉS ELEVADOS • FOCO SUPERIOR', activeColor: '#a3e635' })
+      },
+      {
+        id: 'peito-4', muscle: 'Peito', name: 'Supino Reto com Halteres ou Barra', modes: ['Academia', 'Casa'], equipLabel: 'Academia / Casa', rest: 75,
+        angleCue: 'Escápulas Retraídas • Pés Firmes',
+        steps: ['Deite no banco com pés apoiados no chão e escápulas levemente encaixadas.', 'Desça a carga de forma controlada até próximo da linha média do peitoral.', 'Empurre para cima expirando sem bater os pesos no topo.'],
+        homeAlt: 'Sem halteres ou barra: execute Flexão de Braços Clássica no solo.',
+        svg: buildBiomechSvg({ mode: 'push', angleLabel: '45°', cueLabel: 'CONTROLE EXCÊNTRICO • PEITORAL ATIVO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'peito-5', muscle: 'Peito', name: 'Supino Inclinado com Halteres (25°–30°)', modes: ['Academia', 'Casa'], equipLabel: 'Academia / Casa', rest: 75,
+        angleCue: 'Banco 25°–30° • Cotovelos Levemente Fechados',
+        steps: ['Ajuste a inclinação moderada do banco e mantenha glúteos e costas apoiados.', 'Desça os halteres em trajetória diagonal em direção à parte alta do peitoral.', 'Suba com controle mantendo tensão constante no peitoral.'],
+        homeAlt: 'Sem banco inclinado: execute Flexão Declinada com pés elevados.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '30°', cueLabel: 'INCLINAÇÃO MODERADA • SEM FORÇAR OMBRO', activeColor: '#38bdf8' })
+      },
+
+      // COSTAS (5) - Strictly NO pull-down/cable/barbell/dumbbell in bodyweight mode!
+      {
+        id: 'costas-1', muscle: 'Costas', name: 'Superman / Extensão Torácica no Solo', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Olhar para o Chão • Escápulas Encaixadas',
+        steps: ['Deite de bruços com braços estendidos à frente e pernas alinhadas.', 'Eleve suavemente peito, braços e pernas alguns centímetros do solo ativando costas e glúteos.', 'Mantenha o pescoço neutro (olhando para baixo, não para cima) e segure 1–2s.'],
+        homeAlt: 'Execução 100% no chão sem nenhum equipamento.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'NEUTRO', cueLabel: 'EXTENSÃO DORSAL • PESCOÇO NEUTRO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'costas-2', muscle: 'Costas', name: 'Anjo na Parede / Retração Escapular em Pé', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Costas na Parede • Escápulas Para Baixo',
+        steps: ['Encoste costas, glúteos e nuca na parede com leve semiflexão dos joelhos.', 'Deslize os braços flexionados para cima e para baixo mantendo cotovelos e punhos próximos à parede.', 'Foque em puxar os ombros para baixo e aproximar as escápulas sem arquear a lombar.'],
+        homeAlt: 'Excelente exercício postural e escapular sem equipamentos.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '90°', cueLabel: 'RETRAÇÃO ESCAPULAR • POSTURA TORÁCICA', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'costas-3', muscle: 'Costas', name: 'Remada Invertida sob Mesa Resistente (Calistenia)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal / Casa', rest: 60,
+        angleCue: 'Corpo Alinhado • Puxar Peito em Direção ao Apoio',
+        steps: ['Posicione-se sob uma mesa muito estável (ou barra baixa segura), segurando a borda com firmeza.', 'Mantenha o corpo reto dos calcanhares aos ombros e puxe o peito em direção à borda.', 'Desça estendendo os braços com controle total.'],
+        homeAlt: 'Caso não tenha mesa resistente/barra segura, use Superman no Solo + Anjo na Parede.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'ALINHADO', cueLabel: 'PUXADA HORIZONTAL • CORE FIRME', activeColor: '#a3e635' })
+      },
+      {
+        id: 'costas-4', muscle: 'Costas', name: 'Puxada Frontal no Pulley (Barra / Triângulo)', modes: ['Academia'], equipLabel: 'Academia', rest: 75,
+        angleCue: 'Tronco Leve Inclinação • Puxar ao Peito',
+        steps: ['Ajuste o apoio das coxas e segure a barra além da largura dos ombros.', 'Inicie puxando as escápulas para baixo e leve a barra até a parte superior do peito.', 'Retorne lentamente permitindo o alongamento controlado dos dorsais.'],
+        homeAlt: 'Sem máquina de pulley em casa: faça Remada Invertida ou Superman + Retração Escapular.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '120°', cueLabel: 'DORSAIS ATIVOS • SEM BALANÇAR TRONCO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'costas-5', muscle: 'Costas', name: 'Remada Curvada / Unilateral com Halteres', modes: ['Casa', 'Academia'], equipLabel: 'Casa / Academia', rest: 75,
+        angleCue: 'Coluna Neutra • Puxar na Direção do Quadril',
+        steps: ['Incline o tronco à frente mantendo a coluna neutra e abdômen contraído.', 'Puxe o(s) halter(es) em direção ao quadril aproximando as escápulas.', 'Desça devagar sem arredondar as costas.'],
+        homeAlt: 'Sem halteres: faça Superman no Solo ou Remada Invertida.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: '45° TRONCO', cueLabel: 'COLUNA NEUTRA • ESCÁPULAS FIRMES', activeColor: '#38bdf8' })
+      },
+
+      // OMBROS (5)
+      {
+        id: 'ombros-1', muscle: 'Ombros', name: 'Flexão Pike (Ombros com Peso Corporal)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 60,
+        angleCue: 'Quadril Alto ("V" Invertido) • Cabeça Entre os Braços',
+        steps: ['Apoie mãos e pés no chão elevando o quadril para formar um "V" invertido.', 'Flexione os cotovelos levando o topo da cabeça em direção ao chão entre as mãos.', 'Empurre o solo estendendo os braços e mantendo o abdômen ativo.'],
+        homeAlt: 'Para reduzir a carga, afaste um pouco os pés ou faça a partir dos joelhos elevados.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '90°', cueLabel: 'DELTOIDES ANTERIORES • QUADRIL ALTO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'ombros-2', muscle: 'Ombros', name: 'Y-T-W Escapular no Solo (Deltoides & Postura)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Movimento Lento • Sem Forçar Lombar',
+        steps: ['Deitado de bruços com leve contração abdominal e glútea, eleve os braços do chão.', 'Trace os formatos "Y" (braços à frente em diagonal), "T" (abertos na linha dos ombros) e "W" (cotovelos flexionados).', 'Mantenha cada posição por 1–2 segundos sem encostar o peso do corpo com força.'],
+        homeAlt: 'Excelente controle escapular e de ombros sem equipamentos.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'Y-T-W', cueLabel: 'CONTROLE ESCAPULAR • OMBROS ESTÁVEIS', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'ombros-3', muscle: 'Ombros', name: 'Prancha com Toque Alternado nos Ombros', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Quadril Estável • Base dos Pés Afastada',
+        steps: ['Entre em prancha alta com os pés um pouco mais afastados para maior estabilidade.', 'Toque a mão direita no ombro esquerdo sem girar o quadril, depois alterne.', 'Mantenha o abdômen firme durante toda a série.'],
+        homeAlt: '100% peso corporal; fortalece ombros, escápulas e estabilidade do core.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'ESTÁVEL', cueLabel: 'ANTI-ROTAÇÃO • ESTABILIDADE DE OMBRO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'ombros-4', muscle: 'Ombros', name: 'Desenvolvimento com Halteres ou Máquina', modes: ['Academia', 'Casa'], equipLabel: 'Academia / Casa', rest: 60,
+        angleCue: 'Costelas Encaixadas • Empurrar Verticalmente',
+        steps: ['Sente-se ou fique em pé com abdômen firme e halteres na altura das orelhas.', 'Empurre acima da cabeça sem projetar excessivamente a lombar à frente.', 'Desça controladamente até a altura inicial.'],
+        homeAlt: 'Sem halteres: execute Flexão Pike com peso corporal.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '90°', cueLabel: 'VERTICAL CONTROLADA • CORE FIRME', activeColor: '#a3e635' })
+      },
+      {
+        id: 'ombros-5', muscle: 'Ombros', name: 'Elevação Lateral com Halteres', modes: ['Academia', 'Casa'], equipLabel: 'Casa / Academia', rest: 45,
+        angleCue: 'Leve Flexão de Cotovelo • Até Linha do Ombro',
+        steps: ['Segure os halteres ao lado do corpo com leve flexão fixa nos cotovelos.', 'Eleve os braços lateralmente até a altura dos ombros sem balançar o tronco.', 'Desça devagar mantendo a tensão nos deltoides laterais.'],
+        homeAlt: 'Sem halteres: faça Y-T-W Escapular no Solo ou Prancha com Toque nos Ombros.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '90°', cueLabel: 'DELTOIDE LATERAL • SEM IMPULSO', activeColor: '#38bdf8' })
+      },
+
+      // BÍCEPS (4)
+      {
+        id: 'biceps-1', muscle: 'Bíceps', name: 'Contração Isométrica de Bíceps em 90° (Sem Equipamento)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Cotovelo a 90° • Tensão Contínua',
+        steps: ['Mantenha o cotovelo flexionado a ~90° junto ao tronco com palma voltada para cima.', 'Pressione suavemente a palma contra a outra mão (ou contra a parte inferior de uma mesa firme) ativando o bíceps.', 'Sustente tensão de 10–15 segundos por repetição e respire normalmente.'],
+        homeAlt: 'Opção sem carga externa para ativação e resistência muscular.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '90°', cueLabel: 'ISOMETRIA BÍCEPS • COTOVELO FIXO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'biceps-2', muscle: 'Bíceps', name: 'Rosca Direta Alternada ou Simultânea com Halteres', modes: ['Casa', 'Academia'], equipLabel: 'Casa / Academia', rest: 45,
+        angleCue: 'Cotovelos ao Lado do Tronco • Sem Balanço',
+        steps: ['Fique em pé com postura ereta e cotovelos próximos às costelas.', 'Flexione os cotovelos elevando os halteres sem jogar o tronco para trás.', 'Desça controladamente até quase estender por completo.'],
+        homeAlt: 'Sem halteres: realize Contração Isométrica de Bíceps em 90°.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '110°', cueLabel: 'PICO DE CONTRAÇÃO • SEM BALANÇAR', activeColor: '#a3e635' })
+      },
+      {
+        id: 'biceps-3', muscle: 'Bíceps', name: 'Rosca Martelo com Halteres (Pegada Neutra)', modes: ['Casa', 'Academia'], equipLabel: 'Casa / Academia', rest: 45,
+        angleCue: 'Palmas Voltadas Uma à Outra • Punho Neutro',
+        steps: ['Mantenha as palmas voltadas para dentro durante todo o movimento.', 'Eleve os halteres mantendo o cotovelo estável e o punho firme.', 'Retorne devagar mantendo o controle.'],
+        homeAlt: 'Sem halteres: faça flexão isométrica com pegada neutra.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '105°', cueLabel: 'PEGADA NEUTRA • BRAQUIORRADIAL', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'biceps-4', muscle: 'Bíceps', name: 'Rosca Direta na Barra / Polia', modes: ['Academia'], equipLabel: 'Academia', rest: 60,
+        angleCue: 'Pegada na Largura dos Ombros • Movimento Limpo',
+        steps: ['Segure a barra ou pegador na largura dos ombros com abdômen firme.', 'Suba até a contração máxima mantendo os cotovelos estáveis.', 'Desça em 2–3 segundos controlando a fase excêntrica.'],
+        homeAlt: 'Sem academia: faça Rosca com Halteres ou Isometria de Bíceps.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '120°', cueLabel: 'EXCÊNTRICA CONTROLADA • BÍCEPS', activeColor: '#a3e635' })
+      },
+
+      // TRÍCEPS (4)
+      {
+        id: 'triceps-1', muscle: 'Tríceps', name: 'Mergulho no Banco / Cadeira Firme', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal / Casa', rest: 45,
+        angleCue: 'Quadril Próximo ao Banco • Cotovelos Para Trás',
+        steps: ['Apoie as mãos na borda de um banco ou cadeira estável e estenda ou flexione os joelhos.', 'Desça flexionando os cotovelos para trás até cerca de 90° sem jogar os ombros para frente.', 'Empurre até estender os braços sem travar bruscamente.'],
+        homeAlt: 'Dobre os joelhos para facilitar; estenda as pernas para aumentar a dificuldade.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '90°', cueLabel: 'TRÍCEPS ATIVO • OMBROS BAIXOS', activeColor: '#a3e635' })
+      },
+      {
+        id: 'triceps-2', muscle: 'Tríceps', name: 'Flexão Diamante / Fechada (Tríceps)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 60,
+        angleCue: 'Mãos Próximas • Cotovelos Próximos ao Tronco',
+        steps: ['Posicione as mãos próximas sob a linha do peito mantendo o corpo alinhado.', 'Desça controlando o movimento com os cotovelos mais fechados que na flexão tradicional.', 'Empurre de volta mantendo abdômen e glúteos firmes.'],
+        homeAlt: 'Apoie os joelhos no solo se precisar ajustar a intensidade com segurança.',
+        svg: buildBiomechSvg({ mode: 'push', angleLabel: '60°', cueLabel: 'PEGADA FECHADA • EXTENSÃO DE TRÍCEPS', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'triceps-3', muscle: 'Tríceps', name: 'Tríceps Francês / Acima da Cabeça com Halter', modes: ['Casa', 'Academia'], equipLabel: 'Casa / Academia', rest: 45,
+        angleCue: 'Cotovelos Apontados para Cima • Lombar Estável',
+        steps: ['Segure o halter com as duas mãos acima da cabeça e mantenha o core firme.', 'Flexione os cotovelos descendo o peso atrás da cabeça com controle.', 'Estenda os braços contraindo o tríceps sem arquear a lombar.'],
+        homeAlt: 'Sem halter: faça Mergulho em Cadeira Firme ou Flexão Fechada.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '90°', cueLabel: 'CABEÇA LONGA TRÍCEPS • CORE FIRME', activeColor: '#a3e635' })
+      },
+      {
+        id: 'triceps-4', muscle: 'Tríceps', name: 'Tríceps Pulley (Barra ou Corda)', modes: ['Academia'], equipLabel: 'Academia', rest: 45,
+        angleCue: 'Cotovelos Fixos ao Lado • Extensão Completa',
+        steps: ['Mantenha os cotovelos junto às costelas e o tronco levemente inclinado.', 'Empurre para baixo estendendo os cotovelos sem projetar os ombros à frente.', 'Retorne devagar até cerca de 90°.'],
+        homeAlt: 'Sem máquina na academia: use Mergulho no Banco ou Flexão Fechada.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '180°', cueLabel: 'EXTENSÃO DE COTOVELO • SEM OMBRO À FRENTE', activeColor: '#38bdf8' })
+      },
+
+      // ABDÔMEN (5)
+      {
+        id: 'abdomen-1', muscle: 'Abdômen', name: 'Prancha Abdominal Isométrica', modes: ['Peso Corporal', 'Casa', 'Academia'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Quadril Alinhado • Abdômen & Glúteos Firmes',
+        steps: ['Apoie antebraços sob os ombros e pernas estendidas com pontas dos pés no chão.', 'Evite deixar o quadril subir demais ou afundar a lombar.', 'Respire de forma contínua mantendo tensão abdominal por 30–60s.'],
+        homeAlt: '100% peso corporal; pode ser feita com joelhos apoiados para iniciantes.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: '180°', cueLabel: 'CORE ISOMÉTRICO • SEM QUEDA LOMBAR', activeColor: '#a3e635' })
+      },
+      {
+        id: 'abdomen-2', muscle: 'Abdômen', name: 'Elevação de Pernas no Solo (Infra)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Lombar Apoiada • Descida Controlada',
+        steps: ['Deite de costas com mãos laterais ao corpo e lombar bem apoiada no solo.', 'Eleve as pernas até próximo da vertical ativando a região inferior do abdômen.', 'Desça devagar sem encostar os calcanhares no chão e sem arquear a lombar.'],
+        homeAlt: 'Dobre levemente os joelhos para facilitar o controle lombar.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '80°', cueLabel: 'ABDÔMEN INFERIOR • LOMBAR NO CHÃO', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'abdomen-3', muscle: 'Abdômen', name: 'Abdominal Bicicleta (Oblíquos)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Rotação do Tronco • Sem Puxar o Pescoço',
+        steps: ['Toque levemente as pontas dos dedos nas laterais da cabeça sem forçar o pescoço.', 'Gire o tronco levando o cotovelo em direção ao joelho oposto enquanto estende a outra perna.', 'Execute em ritmo controlado mantendo o abdômen contraído.'],
+        homeAlt: '100% peso corporal; trabalha reto abdominal e oblíquos.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'ROTAÇÃO', cueLabel: 'OBLÍQUOS ATIVOS • PESCOÇO LIVRE', activeColor: '#a3e635' })
+      },
+      {
+        id: 'abdomen-4', muscle: 'Abdômen', name: 'Prancha Lateral', modes: ['Peso Corporal', 'Casa', 'Academia'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Corpo em Linha Lateral • Quadril Elevado',
+        steps: ['Apoie o antebraço diretamente sob o ombro e alinhe cabeça, tronco, quadril e pés.', 'Eleve o quadril mantendo a musculatura lateral do abdômen firme.', 'Troque de lado ao completar o tempo.'],
+        homeAlt: 'Apoie o joelho inferior no solo para adaptar a intensidade.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'LATERAL', cueLabel: 'ESTABILIDADE LATERAL • QUADRIL ALTO', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'abdomen-5', muscle: 'Abdômen', name: 'Abdominal no Cabo / Polia Alta', modes: ['Academia'], equipLabel: 'Academia', rest: 60,
+        angleCue: 'Flexão Torácica • Foco no Reto Abdominal',
+        steps: ['Segure a corda na altura da testa e mantenha o quadril relativamente estável.', 'Flexione o tronco contraindo o abdômen em vez de puxar apenas com os braços.', 'Retorne lentamente mantendo tensão.'],
+        homeAlt: 'Sem polia: faça Elevação de Pernas no Solo ou Prancha Abdominal.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '45°', cueLabel: 'CONTRAÇÃO ABDOMINAL • SEM PUXAR BRAÇO', activeColor: '#a3e635' })
+      },
+
+      // PERNAS (5)
+      {
+        id: 'pernas-1', muscle: 'Pernas', name: 'Agachamento Livre (Peso Corporal)', modes: ['Peso Corporal', 'Casa', 'Academia'], equipLabel: 'Peso Corporal', rest: 75,
+        angleCue: 'Joelhos Alinhados aos Pés • Peito Aberto',
+        steps: ['Afaste os pés na largura dos ombros com pontas levemente voltadas para fora.', 'Inicie o movimento projetando o quadril para trás e flexionando joelhos até amplitude confortável.', 'Suba empurrando o chão com os pés mantendo a coluna neutra.'],
+        homeAlt: 'Use uma cadeira atrás como referência de profundidade para iniciantes.',
+        svg: buildBiomechSvg({ mode: 'squat', angleLabel: '90°+', cueLabel: 'JOELHOS NA DIREÇÃO DOS PÉS • CALCANHAR FIRME', activeColor: '#a3e635' })
+      },
+      {
+        id: 'pernas-2', muscle: 'Pernas', name: 'Afundo / Passada Alternada', modes: ['Peso Corporal', 'Casa', 'Academia'], equipLabel: 'Peso Corporal', rest: 60,
+        angleCue: 'Tronco Ereto • Passada Estável',
+        steps: ['Dê um passo à frente mantendo o tronco ereto e abdômen ativo.', 'Desça flexionando ambos os joelhos até o joelho posterior se aproximar do solo.', 'Empurre com a perna da frente para voltar à posição inicial.'],
+        homeAlt: 'Excelente trabalho unilateral de quadríceps e glúteos sem equipamentos.',
+        svg: buildBiomechSvg({ mode: 'squat', angleLabel: '90°', cueLabel: 'PASSADA UNILATERAL • EQUILÍBRIO E GLÚTEO', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'pernas-3', muscle: 'Pernas', name: 'Ponte de Glúteo / Elevação de Quadril no Solo', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 60,
+        angleCue: 'Pelve Neutra no Topo • Sem Hiperextensão Lombar',
+        steps: ['Deitado de costas com joelhos flexionados e pés apoiados na largura do quadril.', 'Eleve o quadril contraindo os glúteos até alinhar coxa e tronco.', 'Desça com controle sem encostar com força.'],
+        homeAlt: 'Para aumentar a dificuldade, faça ponte unilateral (uma perna elevada).',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'EXTENSÃO', cueLabel: 'CONTRAÇÃO DE GLÚTEOS • LOMBAR PROTEGIDA', activeColor: '#a3e635' })
+      },
+      {
+        id: 'pernas-4', muscle: 'Pernas', name: 'Agachamento Búlgaro / Goblet com Halteres', modes: ['Casa', 'Academia'], equipLabel: 'Casa / Academia', rest: 75,
+        angleCue: 'Tronco Estável • Descida Controlada',
+        steps: ['Segure o halter junto ao peito (ou apoie o pé de trás em banco/sofá no búlgaro).', 'Desça controladamente mantendo o joelho da frente alinhado ao pé.', 'Suba com firmeza sem perder a postura.'],
+        homeAlt: 'Sem halteres: execute Agachamento Livre ou Afundo Alternado.',
+        svg: buildBiomechSvg({ mode: 'squat', angleLabel: '90°', cueLabel: 'CARGA ESTABILIZADA • QUADRÍCEPS E GLÚTEO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'pernas-5', muscle: 'Pernas', name: 'Leg Press 45° / Cadeira Extensora', modes: ['Academia'], equipLabel: 'Academia', rest: 90,
+        angleCue: 'Quadril Apoiado • Sem Travar Joelhos com Impacto',
+        steps: ['Posicione os pés na plataforma na largura dos ombros com lombar e quadril apoiados.', 'Desça a carga controladamente até ângulo confortável sem tirar o quadril do banco.', 'Empurre estendendo sem travar bruscamente os joelhos.'],
+        homeAlt: 'Sem academia: faça Agachamento Livre, Afundo Alternado ou Ponte de Glúteo.',
+        svg: buildBiomechSvg({ mode: 'squat', angleLabel: '90°', cueLabel: 'QUADRIL NO BANCO • CONTROLE DE CARGA', activeColor: '#38bdf8' })
+      },
+
+      // PANTURRILHAS (4)
+      {
+        id: 'pant-1', muscle: 'Panturrilhas', name: 'Elevação de Panturrilha em Pé (Peso Corporal)', modes: ['Peso Corporal', 'Casa', 'Academia'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Pausa de 1s no Topo • Descida Lenta',
+        steps: ['Fique em pé com postura ereta e apoie levemente uma mão na parede se precisar de equilíbrio.', 'Eleve-se ao máximo na ponta dos pés, segure 1 segundo no topo e desça devagar.', 'Mantenha os joelhos estendidos sem travar com força.'],
+        homeAlt: '100% peso corporal; pode ser feita na borda de um degrau para maior amplitude.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: 'PONTA PÉ', cueLabel: 'PAUSA DE 1S NO TOPO • DESCIDA LENTA', activeColor: '#a3e635' })
+      },
+      {
+        id: 'pant-2', muscle: 'Panturrilhas', name: 'Panturrilha Unilateral no Degrau', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Amplitude Completa • Uma Perna por Vez',
+        steps: ['Apoie a parte anterior de um pé na borda de um degrau firme segurando apoio.', 'Desça o calcanhar com controle até leve alongamento e suba até a ponta do pé.', 'Complete as repetições de um lado antes de trocar.'],
+        homeAlt: 'Aumenta o estímulo usando apenas o peso do corpo.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: 'UNILATERAL', cueLabel: 'AMPLITUDE COMPLETA • CONTROLE NO DEGRAU', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'pant-3', muscle: 'Panturrilhas', name: 'Panturrilha Sentado com Halteres', modes: ['Casa', 'Academia'], equipLabel: 'Casa / Academia', rest: 45,
+        angleCue: 'Joelhos ~90° • Ênfase no Sóleo',
+        steps: ['Sente-se com os pés apoiados e halteres sobre a parte inferior das coxas.', 'Eleve os calcanhares o máximo possível e desça lentamente.', 'Evite quicar no ponto mais baixo.'],
+        homeAlt: 'Sem halteres: faça Elevação de Panturrilha em Pé ou Unilateral no Degrau.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: '90° JOELHO', cueLabel: 'SÓLEO ATIVO • SEM QUICAR', activeColor: '#a3e635' })
+      },
+      {
+        id: 'pant-4', muscle: 'Panturrilhas', name: 'Panturrilha no Leg Press / Máquina', modes: ['Academia'], equipLabel: 'Academia', rest: 45,
+        angleCue: 'Apoio na Ponta dos Pés • Movimento Contínuo',
+        steps: ['Apoie apenas a ponta dos pés na borda inferior da plataforma.', 'Realize a extensão e flexão do tornozelo mantendo o quadril estável.', 'Controle o retorno sem perder a tensão.'],
+        homeAlt: 'Sem máquina: faça Elevação de Panturrilha Unilateral no Degrau.',
+        svg: buildBiomechSvg({ mode: 'vertical', angleLabel: 'TORNOZELO', cueLabel: 'FLEXÃO PLANTAR • QUADRIL FIRME', activeColor: '#38bdf8' })
+      },
+
+      // CORPO INTEIRO (5)
+      {
+        id: 'full-1', muscle: 'Corpo Inteiro', name: 'Burpee Adaptado (Sem Salto / Step-Back)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 60,
+        angleCue: 'Transição Controlada • Coluna Neutra',
+        steps: ['Agache apoiando as mãos no chão e leve um pé de cada vez para posição de prancha.', 'Retorne os pés à frente e fique em pé mantendo o abdômen firme.', 'Realize de forma contínua no ritmo adequado ao seu condicionamento.'],
+        homeAlt: 'Versão sem salto reduz o impacto nas articulações mantendo o trabalho global.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'GLOBAL', cueLabel: 'TRANSIÇÃO SEGURA • CORE ATIVO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'full-2', muscle: 'Corpo Inteiro', name: 'Mountain Climber (Escalador)', modes: ['Peso Corporal', 'Casa', 'Academia'], equipLabel: 'Peso Corporal', rest: 45,
+        angleCue: 'Ombros Sobre as Mãos • Quadril Estável',
+        steps: ['Em posição de prancha alta, traga um joelho em direção ao peito e alterne.', 'Mantenha o quadril na altura da linha do corpo sem elevar demais.', 'Respire de forma ritmada.'],
+        homeAlt: '100% peso corporal; ajuste a velocidade conforme seu nível.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'DINÂMICO', cueLabel: 'QUADRIL ESTÁVEL • RITMO CONTÍNUO', activeColor: '#38bdf8' })
+      },
+      {
+        id: 'full-3', muscle: 'Corpo Inteiro', name: 'Agachamento + Flexão / Caminhada de Prancha (Inchworm)', modes: ['Peso Corporal', 'Casa'], equipLabel: 'Peso Corporal', rest: 60,
+        angleCue: 'Core Engajado • Mobilidade & Resistência',
+        steps: ['Em pé, incline o tronco à frente e caminhe com as mãos até posição de prancha.', 'Segure 1 segundo com o abdômen firme e caminhe com as mãos de volta aos pés.', 'Suba desenrolando com postura ereta.'],
+        homeAlt: 'Trabalha mobilidade posterior, ombros, core e resistência sem equipamentos.',
+        svg: buildBiomechSvg({ mode: 'plank', angleLabel: 'INCHWORM', cueLabel: 'MOBILIDADE + CORE • SEM IMPACTO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'full-4', muscle: 'Corpo Inteiro', name: 'Thruster (Agachamento + Desenvolvimento com Halteres)', modes: ['Casa', 'Academia'], equipLabel: 'Casa / Academia', rest: 75,
+        angleCue: 'Impulso das Pernas • Postura Neutra',
+        steps: ['Segure os halteres na altura dos ombros e execute um agachamento controlado.', 'Ao subir, use a força das pernas para elevar os halteres acima da cabeça.', 'Retorne os pesos aos ombros antes de iniciar a próxima repetição.'],
+        homeAlt: 'Sem halteres: faça Agachamento Livre + Flexão Pike.',
+        svg: buildBiomechSvg({ mode: 'squat', angleLabel: 'FULL BODY', cueLabel: 'PERNAS + OMBROS • COORDENAÇÃO', activeColor: '#a3e635' })
+      },
+      {
+        id: 'full-5', muscle: 'Corpo Inteiro', name: 'Levantamento Terra / Agachamento + Remada em Circuito', modes: ['Academia'], equipLabel: 'Academia', rest: 90,
+        angleCue: 'Coluna Neutra • Carga Próxima ao Corpo',
+        steps: ['Mantenha a carga próxima ao centro de gravidade com abdômen firme.', 'Execute o movimento com postura neutra e respiração coordenada.', 'Descanse o tempo indicado entre as séries.'],
+        homeAlt: 'Sem academia: faça Mountain Climber + Agachamento Livre + Ponte de Glúteo.',
+        svg: buildBiomechSvg({ mode: 'squat', angleLabel: 'CIRCUITO', cueLabel: 'FORÇA GLOBAL • POSTURA NEUTRA', activeColor: '#38bdf8' })
+      }
+    ];
+
+    // GymFace Jawline & Eye Routines
+    const GYMFACE_JAWLINE_EXERCISES = [
+      {
+        id: 'gf-jaw-tucks',
+        title: 'Chin Tucks (Retração Cervical Postural)',
+        meta: '3 séries × 8–10 reps • 2s pausa',
+        steps: [
+          'Com ombros relaxados e olhar no horizonte, deslize o queixo suavemente para trás (sem inclinar o crânio para cima).',
+          'Segure 2 segundos sentindo o alinhamento posterior do pescoço e retorne ao centro.'
+        ],
+        note: 'Melhora o alinhamento cervical associado ao contorno do pescoço.'
+      },
+      {
+        id: 'gf-jaw-tongue',
+        title: 'Posição & Elevação Suave da Língua no Palato',
+        meta: '3 séries × 10 reps • 3s sustentando',
+        steps: [
+          'Com lábios fechados e dentes levemente separados (sem apertar), apoie a língua logo atrás dos incisivos superiores.',
+          'Eleve suavemente o dorso da língua em direção ao céu da boca sem tensionar o pescoço.'
+        ],
+        note: 'Ativa suavemente a musculatura suprahioidea; não altera estrutura óssea.'
+      },
+      {
+        id: 'gf-jaw-masseter',
+        title: 'Liberação do Masseter & Linha Mandibular',
+        meta: '60–90s • Diário (noturno)',
+        steps: [
+          'Com mãos limpas e hidratante/óleo leve, faça círculos suaves na lateral da face (masseter, à frente da base da orelha).',
+          'Deslize do centro do queixo até a base da mandíbula com pressão confortável.'
+        ],
+        note: 'Alivia tensão muscular acumulada; pare se houver dor ou estalo na ATM.'
+      },
+      {
+        id: 'gf-jaw-vowels',
+        title: 'Mobilidade Controlada de Vogais ("O" e "E")',
+        meta: '2 séries × 8 reps • Amplitude confortável',
+        steps: [
+          'Articule de forma pausada vogais alongadas sem forçar abertura extrema da mandíbula.',
+          'Finalize mantendo a mandíbula relaxada e lábios selados sem tensão.'
+        ],
+        note: 'Favorece controle motor sem sobrecarregar articulações.'
+      }
+    ];
+
+    const GYMFACE_EYE_EXERCISES = [
+      {
+        id: 'gf-eye-cold',
+        title: 'Compressa / Toque Frio para Desinchaço Matinal',
+        meta: '1–2 min • Ao acordar',
+        steps: [
+          'Aplique água fria ou compressa fresca limpa sobre a região periorbital e pálpebras fechadas.',
+          'Evite gelo direto sobre a pele para não causar lesão pelo frio.'
+        ],
+        note: 'Ajuda a reduzir o aspecto de inchaço matinal temporário.'
+      },
+      {
+        id: 'gf-eye-drainage',
+        title: 'Drenagem Periorbital Ultraleve (Dedo Anelar)',
+        meta: '6–8 passagens • Com creme/gel hidratante',
+        steps: [
+          'Com pouca quantidade de hidratante para reduzir atrito, use a ponta do dedo anelar (menor pressão).',
+          'Deslize suavemente do canto interno inferior em direção às têmporas sem puxar a pele.'
+        ],
+        note: 'A pele ao redor dos olhos é fina e sensível: priorize extrema leveza.'
+      },
+      {
+        id: 'gf-eye-202020',
+        title: 'Regra 20-20-20 & Piscar Completo',
+        meta: 'A cada 20 min de tela • 20s',
+        steps: [
+          'A cada 20 minutos em frente a telas, olhe para um ponto a ~6 metros de distância por 20 segundos.',
+          'Faça 6–8 piscadas completas e relaxadas para lubrificar a superfície ocular.'
+        ],
+        note: 'Reduz fadiga ocular e o hábito de franzir a testa ao focar.'
+      },
+      {
+        id: 'gf-eye-brow',
+        title: 'Soltura Frontal & Têmporas',
+        meta: '45–60s • Tarde ou noite',
+        steps: [
+          'Com as polpas dos dedos nas têmporas, faça movimentos circulares lentos.',
+          'Deslize levemente do centro da testa para as laterais relaxando as sobrancelhas.'
+        ],
+        note: 'Alivia sensação de peso na região frontal e ao redor dos olhos.'
+      }
+    ];
+
+    const GYMFACE_HABITS = [
+      { title: 'Altura das telas', desc: 'Mantenha monitor e celular na altura dos olhos para reduzir a projeção anterior do pescoço.' },
+      { title: 'Sono & travesseiro', desc: 'Durma com suporte cervical adequado; evite dormir com o rosto esmagado contra o travesseiro.' },
+      { title: 'Fronha & higiene', desc: 'Troque a fronha regularmente e lave as mãos antes de tocar o rosto para evitar irritações e acne.' },
+      { title: 'Hidratação ao longo do dia', desc: 'Manter boa hidratação hídrica apoia o conforto da pele e a recuperação geral.' }
+    ];
+
+    const GYMFACE_MYTHS = [
+      { myth: 'Mito: Exercícios faciais mudam o formato dos ossos da face.', truth: 'Verdade: Ossos não são remodelados por exercícios faciais; o foco é postura, tônus muscular leve e drenagem.' },
+      { myth: 'Mito: Apertar os dentes com força define mais a mandíbula.', truth: 'Verdade: Apertar ou ranger os dentes pode causar dor, desgaste e sobrecarga na ATM.' },
+      { myth: 'Mito: Esfregar com força a área dos olhos tira olheiras.', truth: 'Verdade: Atrito excessivo irrita a pele fina; constância de sono, fotoproteção e toque leve são mais seguros.' },
+      { myth: 'Mito: Substitui acompanhamento médico ou odontológico.', truth: 'Verdade: Dor persistente, estalos articulares ou lesões de pele exigem avaliação profissional.' }
+    ];
+
+    // Nutrition Data by Dietary Preference
+    const NUTRITION_PLANS = {
+      'Equilibrada (Onívora)': {
+        breakfast: ['Ovos mexidos com espinafre + pão integral + fruta (banana ou mamão)', 'Iogurte natural com aveia, chia e frutas picadas'],
+        lunch: ['Arroz integral ou branco + feijão + peito de frango ou peixe grelhado + salada variada com azeite', 'Carne magra grelhada + batata-inglesa ou mandioca + legumes cozidos'],
+        snack: ['Castanhas ou amendoim + fruta da estação', 'Vitamina de leite ou bebida vegetal com banana e aveia'],
+        dinner: ['Filé de tilápia ou frango desfiado + legumes refogados + arroz ou quinoa', 'Omelete de legumes com salada verde e fio de azeite extra virgem']
+      },
+      'Sem restrições': {
+        breakfast: ['Ovos mexidos com espinafre + pão integral + fruta (banana ou mamão)', 'Iogurte natural com aveia, chia e frutas picadas'],
+        lunch: ['Arroz integral ou branco + feijão + peito de frango ou peixe grelhado + salada variada com azeite', 'Carne magra grelhada + batata-inglesa ou mandioca + legumes cozidos'],
+        snack: ['Castanhas ou amendoim + fruta da estação', 'Vitamina de leite ou bebida vegetal com banana e aveia'],
+        dinner: ['Filé de tilápia ou frango desfiado + legumes refogados + arroz ou quinoa', 'Omelete de legumes com salada verde e fio de azeite extra virgem']
+      },
+      'Vegetariana': {
+        breakfast: ['Ovos com aveia e canela + mamão ou morangos', 'Iogurte natural com granola sem excesso de açúcar e sementes de linhaça'],
+        lunch: ['Arroz + lentilha ou grão-de-bico + ovos ou queijo branco + legumes variados', 'Macarrão integral com molho de tomate natural, tofu ou grão-de-bico e vegetais'],
+        snack: ['Mix de castanhas e uvas-passas + fruta', 'Pão integral com pasta de amendoim natural ou homus'],
+        dinner: ['Tofu grelhado ou ovos com abobrinha, cenoura e arroz/batata', 'Sopa nutritiva de feijão/lentilha com vegetais e folhas verdes']
+      },
+      'Vegetariano': {
+        breakfast: ['Ovos com aveia e canela + mamão ou morangos', 'Iogurte natural com granola sem excesso de açúcar e sementes de linhaça'],
+        lunch: ['Arroz + lentilha ou grão-de-bico + ovos ou queijo branco + legumes variados', 'Macarrão integral com molho de tomate natural, tofu ou grão-de-bico e vegetais'],
+        snack: ['Mix de castanhas e uvas-passas + fruta', 'Pão integral com pasta de amendoim natural ou homus'],
+        dinner: ['Tofu grelhado ou ovos com abobrinha, cenoura e arroz/batata', 'Sopa nutritiva de feijão/lentilha com vegetais e folhas verdes']
+      },
+      'Alta Proteína / Prática': {
+        breakfast: ['Ovos inteiros + claras ou iogurte proteico + aveia + fruta', 'Tapioca ou pão integral com ovos e queijo cottage/ricota'],
+        lunch: ['Frango, patinho ou peixe + arroz + feijão + vegetais no vapor', 'Bowl prático: arroz, feijão/leguminosa, proteína magra e azeite'],
+        snack: ['Iogurte com fruta e aveia', 'Ovos cozidos + fruta ou castanhas'],
+        dinner: ['Peixe ou frango grelhado + batata-doce ou arroz + salada', 'Frango desfiado com legumes e arroz']
+      },
+      'Low Carb / Alto Proteico': {
+        breakfast: ['Ovos mexidos com queijo ou abacate + tomate temperado', 'Iogurte natural integral com sementes de chia e castanhas'],
+        lunch: ['Carne magra, frango ou peixe grelhado + salada de folhas e legumes baixos em amido + azeite', 'Omelete recheado com vegetais e queijo + salada verde'],
+        snack: ['Castanhas, nozes ou azeitonas + queijo branco', 'Ovos cozidos com pepino e temperos'],
+        dinner: ['Filé de peixe ou frango assado + couve-flor ou abobrinha refogada', 'Carne desfiada ou tofu com brócolis e azeite extra virgem']
+      },
+      'Base Vegetal': {
+        breakfast: ['Mingau de aveia com bebida vegetal fortificada, chia e banana', 'Pão integral com pasta de amendoim/gergelim (tahine) e fruta'],
+        lunch: ['Arroz + feijão preto ou carioca + tofu refogado + couve com limão e azeite', 'Grão-de-bico ou lentilha + quinoa/arroz + legumes variados'],
+        snack: ['Fruta + oleaginosas (castanhas, amêndoas ou amendoim)', 'Torradas integrais com pasta de grão-de-bico (homus)'],
+        dinner: ['Tofu ou cogumelos salteados com brócolis, cenoura e arroz', 'Feijão/lentilha com vegetais assados e sementes de abóbora']
+      },
+      'Vegano': {
+        breakfast: ['Mingau de aveia com bebida vegetal fortificada, chia e banana', 'Pão integral com pasta de amendoim/gergelim (tahine) e fruta'],
+        lunch: ['Arroz + feijão preto ou carioca + tofu refogado + couve com limão e azeite', 'Grão-de-bico ou lentilha + quinoa/arroz + legumes variados'],
+        snack: ['Fruta + oleaginosas (castanhas, amêndoas ou amendoim)', 'Torradas integrais com pasta de grão-de-bico (homus)'],
+        dinner: ['Tofu ou cogumelos salteados com brócolis, cenoura e arroz', 'Feijão/lentilha com vegetais assados e sementes de abóbora']
+      }
+    };
+
+    const RECOVERY_FOODS = [
+      { title: 'Proteínas de boa digestão', detail: 'Ovos, peixes, carnes magras, laticínios, tofu, tempeh e combinações de cereais + leguminosas (ex.: arroz e feijão).' },
+      { title: 'Carboidratos de reposição', detail: 'Arroz, batatas, mandioca, aveia, pães integrais e frutas reabastecem o glicogênio muscular usado nos treinos.' },
+      { title: 'Água e eletrólitos', detail: 'Hidratação adequada durante o dia e após treinos com suor intenso melhora desempenho e disposição.' },
+      { title: 'Sono e regularidade', detail: 'Nenhuma refeição substitui sono reparador e constância semanal.' }
+    ];
+
+    const MACROS_GUIDE = [
+      { title: 'Proteínas', detail: 'Essenciais para reparo e síntese proteica muscular após o treinamento.' },
+      { title: 'Carboidratos', detail: 'Principal fonte energética para treinos de força, resistência e função cerebral.' },
+      { title: 'Gorduras saudáveis', detail: 'Azeite extra virgem, abacate, castanhas e sementes auxiliam na absorção de vitaminas lipossolúveis.' },
+      { title: 'Vitaminas & Minerais', detail: 'Frutas, verduras e legumes variados fornecem potássio, magnésio, ferro, zinco e antioxidantes.' }
+    ];
+
+    // Skincare Data by Skin Type
+    const SKINCARE_PROFILES = {
+      'Oleosa': {
+        summary: 'Pele com tendência a brilho excessivo e poros mais visíveis. Priorize limpeza suave sem ressecar, hidratação em gel e fotoproteção toque seco.',
+        ingredients: 'Niacinamida, ácido salicílico (BHA em baixa frequência), zinco, glicerina e filtro solar oil-free.',
+        morning: [
+          { id: 'sk-m-1', step: 'Limpeza suave', explain: 'Remove oleosidade e suor noturnos sem agredir a barreira cutânea.' },
+          { id: 'sk-m-2', step: 'Hidratante em gel / oil-free', explain: 'Mantém a água da pele sem pesar nem deixar aspecto pegajoso.' },
+          { id: 'sk-m-3', step: 'Protetor solar FPS 30+ (toque seco)', explain: 'Protege contra radiação UV, manchas e envelhecimento precoce.' }
+        ],
+        night: [
+          { id: 'sk-n-1', step: 'Limpeza facial', explain: 'Retira protetor solar, poluição e excesso de sebo acumulados no dia.' },
+          { id: 'sk-n-2', step: 'Tratamento equilibrante (ex.: niacinamida)', explain: 'Ajuda no controle da aparência da oleosidade e suporte à barreira.' },
+          { id: 'sk-n-3', step: 'Hidratante leve', explain: 'Preserva a hidratação durante o sono.' }
+        ],
+        weekly: [
+          { id: 'sk-w-1', step: 'Máscara de argila ou esfoliação suave (1x/semana)', explain: 'Auxilia na sensação de limpeza sem excessos para não gerar efeito rebote.' }
+        ]
+      },
+      'Mista': {
+        summary: 'Zona T (testa, nariz e queixo) mais oleosa e bochechas normais ou secas. Equilibre limpeza suave com hidratação direcionada.',
+        ingredients: 'Ácido hialurônico, glicerina, niacinamida, pantenol e fotoprotetor confortável.',
+        morning: [
+          { id: 'sk-m-1', step: 'Gel de limpeza suave', explain: 'Limpa a zona T sem ressecar as laterais do rosto.' },
+          { id: 'sk-m-2', step: 'Hidratante gel-creme', explain: 'Equilibra áreas mistas com leveza.' },
+          { id: 'sk-m-3', step: 'Protetor solar FPS 30+', explain: 'Indispensável diariamente para prevenir danos solares.' }
+        ],
+        night: [
+          { id: 'sk-n-1', step: 'Limpeza facial', explain: 'Remove resíduos do dia com suavidade.' },
+          { id: 'sk-n-2', step: 'Hidratante equilibrante', explain: 'Repõe umidade nas áreas mais secas sem pesar na zona T.' }
+        ],
+        weekly: [
+          { id: 'sk-w-1', step: 'Cuidado direcionado na zona T (1x/semana)', explain: 'Aplique argila ou máscara purificante apenas onde há mais oleosidade.' }
+        ]
+      },
+      'Seca': {
+        summary: 'Pele com tendência a repuxamento, aspereza ou descamação leve. Foque em limpeza cremosa/suave, hidratação intensa e proteção da barreira.',
+        ingredients: 'Ceramidas, ácido hialurônico, manteiga de karité, esqualano, glicerina e protetor hidratante.',
+        morning: [
+          { id: 'sk-m-1', step: 'Limpeza suave / sem sabonetes adstringentes', explain: 'Evita remover os lipídios naturais da pele.' },
+          { id: 'sk-m-2', step: 'Hidratante nutritivo', explain: 'Reduz sensação de repuxamento e devolve maciez.' },
+          { id: 'sk-m-3', step: 'Protetor solar FPS 30+ hidratante', explain: 'Protege contra raios UV e ressecamento.' }
+        ],
+        night: [
+          { id: 'sk-n-1', step: 'Limpeza gentil', explain: 'Prepara a pele sem agredir.' },
+          { id: 'sk-n-2', step: 'Hidratação noturna reforçada', explain: 'Favorece a recuperação da barreira cutânea durante a noite.' }
+        ],
+        weekly: [
+          { id: 'sk-w-1', step: 'Máscara hidratante / calmante (1x/semana)', explain: 'Oferece conforto extra para peles secas.' }
+        ]
+      },
+      'Sensível': {
+        summary: 'Pele reativa a fragrâncias, calor, atrito ou ativos fortes. Priorize fórmulas minimalistas, sem fragrância e teste de contato.',
+        ingredients: 'Pantenol (vitamina B5), centella asiática, alantoína, ceramidas e filtros solares bem tolerados.',
+        morning: [
+          { id: 'sk-m-1', step: 'Limpeza ultrassuave', explain: 'Limpa sem irritar ou alterar o pH da pele.' },
+          { id: 'sk-m-2', step: 'Hidratante calmante (pantenol / ceramidas)', explain: 'Acalma e fortalece a barreira cutânea.' },
+          { id: 'sk-m-3', step: 'Protetor solar FPS 30+ para pele sensível', explain: 'Protege sem desencadear ardor ou vermelhidão.' }
+        ],
+        night: [
+          { id: 'sk-n-1', step: 'Limpeza delicada com água morna/fria', explain: 'Água muito quente aumenta a vermelhidão e o ressecamento.' },
+          { id: 'sk-n-2', step: 'Hidratante reparador', explain: 'Apoia a recuperação noturna com poucos ingredientes.' }
+        ],
+        weekly: [
+          { id: 'sk-w-1', step: 'Pausa de estímulos / máscara calmante', explain: 'Evite esfoliações físicas agressivas ou múltiplos ativos novos de uma vez.' }
+        ]
+      }
+    };
+
+    // Haircare Data by Hair Type
+    const HAIR_PROFILES = {
+      'Liso': {
+        washFreq: '2 a 4x por semana (ou conforme suor/oleosidade)',
+        hydration: 'Máscaras leves aquosas (babosa, glicerina, pantenol) sem pesar na raiz.',
+        conditioning: 'Aplique do comprimento às pontas, enxaguando bem para manter leveza.',
+        scalp: 'Massageie com as pontas dos dedos; evite acúmulo de leave-in na raiz.',
+        damageTips: 'Use protetor térmico antes de secador/chapinha e evite prender o cabelo molhado com força.',
+        products: 'Shampoo equilibrante, máscara hidratante leve e protetor térmico fluido.'
+      },
+      'Ondulado': {
+        washFreq: '2 a 3x por semana',
+        hydration: 'Hidratação frequente + nutrição com óleos leves para definir ondas sem frizz excessivo.',
+        conditioning: 'Desembarace com condicionador no banho, das pontas para a raiz.',
+        scalp: 'Mantenha o couro cabeludo limpo e arejado; evite aplicar óleos pesados direto na raiz.',
+        damageTips: 'Amasse as ondas de baixo para cima com camiseta de algodão ou microfibra.',
+        products: 'Shampoo suave, máscara hidratante/nutritiva e finalizador leve para ondas.'
+      },
+      'Cacheado': {
+        washFreq: '1 a 3x por semana',
+        hydration: 'Alternância equilibrada entre hidratação e nutrição para manter maciez e definição.',
+        conditioning: 'Condicionamento generoso no comprimento e pontas para facilitar o desembaraço.',
+        scalp: 'Limpeza suave do couro cabeludo sem ressecar os fios; esfoliação capilar eventual se necessário.',
+        damageTips: 'Evite pentear a seco; finalize com creme/gel e durma com fronha de cetim ou touca.',
+        products: 'Shampoo de limpeza suave, máscaras de hidratação e nutrição, creme de pentear.'
+      },
+      'Crespo': {
+        washFreq: '1 a 2x por semana (com hidratações intermediárias)',
+        hydration: 'Foco forte em reposição de água e lipídios (óleos e manteigas vegetais) para reduzir ressecamento.',
+        conditioning: 'Desembarace em mechas com bastante condicionador e paciência.',
+        scalp: 'Cuide do couro cabeludo com massagens e limpeza equilibrada para manter os folículos saudáveis.',
+        damageTips: 'Evite tração excessiva em penteados apertados e use proteção térmica ao usar calor.',
+        products: 'Shampoo hidratante, máscaras nutritivas e reconstrutoras, óleos/manteigas vegetais.'
+      }
+    };
+
+    const HAIR_SCHEDULE_WEEKS = [
+      {
+        week: 'Semana 1',
+        slots: [
+          { id: 'hr-w1-1', day: 'Dia 1', type: 'Hidratação (H)', desc: 'Reposição de água e maciez com máscara hidratante.' },
+          { id: 'hr-w1-2', day: 'Dia 2', type: 'Nutrição (N)', desc: 'Reposição de lipídios com máscara nutritiva ou óleo leve.' },
+          { id: 'hr-w1-3', day: 'Dia 3', type: 'Hidratação (H)', desc: 'Manutenção da umidade e maleabilidade dos fios.' }
+        ]
+      },
+      {
+        week: 'Semana 2',
+        slots: [
+          { id: 'hr-w2-1', day: 'Dia 1', type: 'Hidratação (H)', desc: 'Hidratação principal da semana.' },
+          { id: 'hr-w2-2', day: 'Dia 2', type: 'Hidratação (H)', desc: 'Reforço hídrico para fios opacos ou ressecados.' },
+          { id: 'hr-w2-3', day: 'Dia 3', type: 'Reconstrução (R)', desc: 'Reposição de proteínas/queratina (a cada 15–30 dias).' }
+        ]
+      },
+      {
+        week: 'Semana 3',
+        slots: [
+          { id: 'hr-w3-1', day: 'Dia 1', type: 'Hidratação (H)', desc: 'Hidratação leve no comprimento e pontas.' },
+          { id: 'hr-w3-2', day: 'Dia 2', type: 'Nutrição (N)', desc: 'Nutrição para brilho e redução de frizz.' },
+          { id: 'hr-w3-3', day: 'Dia 3', type: 'Hidratação (H)', desc: 'Finalização hidratante equilibrada.' }
+        ]
+      },
+      {
+        week: 'Semana 4',
+        slots: [
+          { id: 'hr-w4-1', day: 'Dia 1', type: 'Hidratação (H)', desc: 'Hidratação de início da 4ª semana.' },
+          { id: 'hr-w4-2', day: 'Dia 2', type: 'Nutrição (N)', desc: 'Selagem nutricional das pontas.' },
+          { id: 'hr-w4-3', day: 'Dia 3', type: 'Hidratação / Reconstrução', desc: 'Escolha conforme necessidade de força ou maciez.' }
+        ]
+      }
+    ];
+
+    // Runtime state
+    let usersDB = {};
+    let currentUser = null;
+    let activeTab = 'fitness';
+    let selectedMuscle = 'Peito';
+    let activeEquipmentFilter = 'Peso Corporal';
+    let calendarViewDate = new Date();
+
+    // Rest timer state
+    let timerTotalSec = 75;
+    let timerRemainingSec = 75;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    function getTodayKey(offsetDays = 0) {
+      const dt = new Date();
+      dt.setHours(0, 0, 0, 0);
+      dt.setDate(dt.getDate() + offsetDays);
+      return formatDateKey(dt);
+    }
+
+    let selectedCalendarDateKey = getTodayKey();
+
+    function renderMuscleFilterPills() {
+      const container = document.getElementById('muscle-filter-pills');
+      if (!container) return;
+      container.innerHTML = MUSCLE_GROUPS.map(muscle => {
+        const active = muscle === selectedMuscle;
+        return `
+          <button type="button" onclick="selectMuscleGroup('${muscle}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              active
+                ? 'bg-evolve-lime text-evolve-bg font-bold'
+                : 'bg-evolve-bg text-gray-300 border border-evolve-border hover:text-white'
+            }">${muscle}</button>
+        `;
+      }).join('');
+    }
+
+    function updateAnatomicalMapHighlights() {
+      const badge = document.getElementById('selected-muscle-badge');
+      if (badge) badge.textContent = selectedMuscle;
+      document.querySelectorAll('.muscle-region').forEach(el => {
+        const regionMuscle = el.getAttribute('data-muscle');
+        const isSelected = regionMuscle === selectedMuscle;
+        el.setAttribute('fill', isSelected ? '#a3e635' : '#38bdf8');
+        el.setAttribute('fill-opacity', isSelected ? '0.85' : '0.35');
+      });
+    }
+
+    function buildDefaultRoutine(days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'], equipment = 'Peso Corporal') {
+      const splits = {
+        'Academia': ['Peito', 'Costas', 'Pernas', 'Ombros', 'Corpo Inteiro', 'Bíceps', 'Abdômen'],
+        'Casa': ['Peito', 'Costas', 'Pernas', 'Ombros', 'Abdômen', 'Tríceps', 'Panturrilhas'],
+        'Peso Corporal': ['Corpo Inteiro', 'Abdômen', 'Pernas', 'Peito', 'Costas', 'Panturrilhas', 'Corpo Inteiro']
+      };
+      const pool = splits[equipment] || splits['Peso Corporal'];
+      let idx = 0;
+      const routine = {};
+      DAYS_OF_WEEK.forEach((day) => {
+        if (days.includes(day)) {
+          const focus = pool[idx % pool.length];
+          const matchingEx = getExercisesForMuscleAndEquipment(focus, equipment).slice(0, 3);
+          routine[day] = {
+            restDay: false,
+            focus,
+            items: matchingEx.map(ex => ({
+              id: `${day}-${ex.id}`,
+              exerciseId: ex.id,
+              name: ex.name,
+              muscle: ex.muscle,
+              done: false
+            }))
+          };
+          idx++;
+        } else {
+          routine[day] = {
+            restDay: true,
+            focus: 'Descanso & Recuperação',
+            items: []
+          };
+        }
+      });
+      return routine;
+    }
+
+    function getExercisesForMuscleAndEquipment(muscle, equipmentMode) {
+      const byMuscle = EXERCISES_DB.filter(ex => ex.muscle === muscle);
+      const strictMatch = byMuscle.filter(ex => ex.modes.includes(equipmentMode));
+      return strictMatch.length > 0 ? strictMatch : byMuscle;
+    }
+
+    function formatDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const day = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const borderColor = type === 'error' ? 'border-red-500/50 text-red-200' : 'border-evolve-lime/50 text-white';
+      el.className = `pointer-events-auto bg-evolve-card border ${borderColor} rounded-2xl px-4 py-3 text-xs font-medium shadow-xl fade-in`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2600);
+    }
+
+    function createDemoUser() {
+      const today = getTodayKey(0);
+      const yesterday = getTodayKey(-1);
+      const twoDaysAgo = getTodayKey(-2);
+      const routine = buildDefaultRoutine(['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], 'Academia');
+      const hairChecks = {};
+      HAIR_SCHEDULE_WEEKS[0].slots.forEach(s => { hairChecks[s.id] = true; });
+
+      return {
+        id: 'demo-user',
+        name: 'Lucas Demo',
+        email: 'demo@evolve.app',
+        password: 'demo',
+        isDemo: true,
+        age: 23,
+        level: 'Intermediário',
+        goal: 'Hipertrofia consistente, postura e rotinas diárias',
+        equipment: 'Academia',
+        daysAvailable: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+        diet: 'Equilibrada (Onívora)',
+        skinType: 'Mista',
+        hairType: 'Ondulado',
+        routine,
+        hairChecks,
+        dailyLogs: {
+          [twoDaysAgo]: {
+            completedIds: ['gf-jaw-tucks', 'gf-eye-202020', 'sk-m-1', 'sk-m-3'],
+            actionsCount: 4
+          },
+          [yesterday]: {
+            completedIds: ['gf-jaw-tucks', 'gf-jaw-masseter', 'gf-eye-cold', 'sk-m-1', 'sk-n-1'],
+            actionsCount: 5
+          },
+          [today]: {
+            completedIds: ['gf-jaw-tucks', 'sk-m-1'],
+            actionsCount: 2
+          }
+        },
+        history: [
+          { id: 'h-1', timestamp: `${today} • Hoje`, pillar: 'GymFace', label: 'Chin Tucks (Retração Cervical Postural)' },
+          { id: 'h-2', timestamp: `${today} • Hoje`, pillar: 'Skincare', label: 'Gel de limpeza suave (Morning Routine)' },
+          { id: 'h-3', timestamp: `${yesterday} • Ontem`, pillar: 'GymFace', label: 'Liberação do Masseter & Linha Mandibular' },
+          { id: 'h-4', timestamp: `${twoDaysAgo} • 2d atrás`, pillar: 'Skincare', label: 'Protetor solar FPS 30+ (Morning Routine)' }
+        ]
+      };
+    }
+
+    function loadStorage() {
+      try {
+        const rawUsers = localStorage.getItem(STORAGE_KEYS.USERS);
+        usersDB = rawUsers ? JSON.parse(rawUsers) : {};
+      } catch (e) {
+        usersDB = {};
+      }
+      renderSavedAccountsHelper();
+    }
+
+    function renderSavedAccountsHelper() {
+      const box = document.getElementById('saved-accounts-box');
+      const list = document.getElementById('saved-accounts-list');
+      const idInput = document.getElementById('login-identifier');
+      const hintEl = document.getElementById('login-hint-text');
+
+      const accounts = Object.values(usersDB || {}).filter(u => !u.isDemo);
+      if (box && list) {
+        if (accounts.length > 0) {
+          box.classList.remove('hidden');
+          list.innerHTML = accounts.map(acc => `
+            <button type="button" onclick="selectSavedAccount('${acc.id}')"
+              class="px-3 py-1.5 rounded-xl bg-evolve-card hover:bg-evolve-elevated border border-evolve-border text-left transition cursor-pointer">
+              <span class="text-xs font-bold text-white block">${acc.name}</span>
+              <span class="font-mono text-[10px] text-evolve-lime">${acc.email}</span>
+            </button>
+          `).join('');
+        } else {
+          box.classList.add('hidden');
+          list.innerHTML = '';
+        }
+      }
+
+      try {
+        const remembered = JSON.parse(localStorage.getItem(STORAGE_KEYS.REMEMBERED) || 'null');
+        if (remembered && remembered.identifier && idInput && !idInput.value) {
+          idInput.value = remembered.identifier;
+        }
+        if (hintEl) {
+          hintEl.textContent = accounts.length > 0
+            ? `${accounts.length} conta(s) salva(s) neste navegador`
+            : 'Nenhuma conta salva ainda';
+        }
+      } catch (e) {
+        // ignore storage read errors
+      }
+    }
+
+    function selectSavedAccount(userId) {
+      const acc = usersDB[userId];
+      if (!acc) return;
+      document.getElementById('login-identifier').value = acc.email;
+      document.getElementById('login-password').value = acc.password || '';
+      document.getElementById('auth-error-box').classList.add('hidden');
+      showToast(`Conta "${acc.name}" selecionada. Clique em Acessar Plataforma.`);
+    }
+
+    function persistStorage() {
+      try {
+        if (currentUser && !currentUser.isDemo) {
+          usersDB[currentUser.id] = currentUser;
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(usersDB));
+        }
+        if (currentUser) {
+          localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
+            userId: currentUser.id,
+            isDemo: !!currentUser.isDemo,
+            demoSnapshot: currentUser.isDemo ? currentUser : null
+          }));
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.SESSION);
+        }
+      } catch (e) {
+        showToast('Erro ao salvar dados no navegador.', 'error');
+      }
+    }
+
+    function ensureTodayLog(dateKey = getTodayKey()) {
+      if (!currentUser.dailyLogs) currentUser.dailyLogs = {};
+      if (!currentUser.dailyLogs[dateKey]) {
+        currentUser.dailyLogs[dateKey] = { completedIds: [], actionsCount: 0 };
+      }
+      return currentUser.dailyLogs[dateKey];
+    }
+
+    function addHistoryEntry(pillar, label) {
+      if (!currentUser.history) currentUser.history = [];
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const dateStr = getTodayKey();
+      currentUser.history.unshift({
+        id: `act-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: `${dateStr} às ${timeStr}`,
+        pillar,
+        label
+      });
+      if (currentUser.history.length > 80) {
+        currentUser.history = currentUser.history.slice(0, 80);
+      }
+    }
+
+    function toggleDailyTask(taskId, label, pillar) {
+      const log = ensureTodayLog(getTodayKey());
+      const idx = log.completedIds.indexOf(taskId);
+      if (idx >= 0) {
+        log.completedIds.splice(idx, 1);
+        log.actionsCount = Math.max(0, log.actionsCount - 1);
+        showToast(`Desmarcado: ${label}`);
+      } else {
+        log.completedIds.push(taskId);
+        log.actionsCount = (log.actionsCount || 0) + 1;
+        addHistoryEntry(pillar, label);
+        showToast(`Concluído: ${label}`);
+      }
+      persistStorage();
+      renderAllViews();
+    }
+
+    // =====================================================================
+    // AUTH & ONBOARDING HANDLERS
+    // =====================================================================
+    function switchAuthMode(mode) {
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const btnLogin = document.getElementById('btn-mode-login');
+      const btnReg = document.getElementById('btn-mode-register');
+      const errBox = document.getElementById('auth-error-box');
+      errBox.classList.add('hidden');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        btnLogin.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition bg-evolve-lime text-evolve-bg cursor-pointer';
+        btnReg.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition text-gray-400 hover:text-white cursor-pointer';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        btnReg.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition bg-evolve-lime text-evolve-bg cursor-pointer';
+        btnLogin.className = 'px-4 py-2 rounded-xl text-xs font-semibold transition text-gray-400 hover:text-white cursor-pointer';
+      }
+    }
+
+    function showAuthError(msg) {
+      const errBox = document.getElementById('auth-error-box');
+      errBox.textContent = msg;
+      errBox.classList.remove('hidden');
+    }
+
+    function renderDaySelector(containerId, selectedDays) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = DAYS_OF_WEEK.map(day => {
+        const active = selectedDays.includes(day);
+        return `
+          <button type="button" data-day="${day}" onclick="toggleDayChip('${containerId}', '${day}')"
+            class="day-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              active
+                ? 'bg-evolve-lime text-evolve-bg border-evolve-lime'
+                : 'bg-evolve-bg text-gray-400 border-evolve-border hover:text-white'
+            }">${day}</button>
+        `;
+      }).join('');
+    }
+
+    function toggleDayChip(containerId, day) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const btn = container.querySelector(`[data-day="${day}"]`);
+      if (!btn) return;
+      const isActive = btn.classList.contains('bg-evolve-lime');
+      if (isActive) {
+        btn.className = 'day-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer bg-evolve-bg text-gray-400 border-evolve-border hover:text-white';
+      } else {
+        btn.className = 'day-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer bg-evolve-lime text-evolve-bg border-evolve-lime';
+      }
+    }
+
+    function getSelectedDaysFromContainer(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+      const activeBtns = Array.from(container.querySelectorAll('.day-chip.bg-evolve-lime'));
+      return activeBtns.map(b => b.getAttribute('data-day'));
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const rawId = document.getElementById('login-identifier').value.trim();
+      const idVal = rawId.toLowerCase();
+      const passVal = document.getElementById('login-password').value;
+      const rememberChecked = document.getElementById('login-remember-me')?.checked;
+
+      if (!idVal) {
+        showAuthError('Informe o e-mail ou nome de usuário cadastrado.');
+        return;
+      }
+
+      const byIdentity = Object.values(usersDB).filter(u =>
+        !u.isDemo && (u.email.toLowerCase() === idVal || u.name.toLowerCase() === idVal)
+      );
+
+      let found = null;
+      if (byIdentity.length > 0) {
+        if (!passVal) {
+          found = byIdentity[0];
+        } else {
+          found = byIdentity.find(u => u.password === passVal);
+          if (!found) {
+            showAuthError('Senha incorreta para esta conta. Se esqueceu, deixe a senha em branco para entrar pela conta cadastrada neste navegador ou clique nela acima.');
+            return;
+          }
+        }
+      } else {
+        showAuthError('Nenhuma conta encontrada com esse e-mail ou nome. Verifique na lista acima ou crie uma conta.');
+        return;
+      }
+
+      try {
+        if (rememberChecked) {
+          localStorage.setItem(STORAGE_KEYS.REMEMBERED, JSON.stringify({ identifier: rawId }));
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.REMEMBERED);
+        }
+      } catch (err) {
+        // ignore storage error
+      }
+
+      currentUser = found;
+      currentUser.isDemo = false;
+      persistStorage();
+      activateAppShell();
+      showToast(`Bem-vindo de volta, ${currentUser.name}!`);
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const age = parseInt(document.getElementById('reg-age').value, 10);
+      const level = document.getElementById('reg-level').value;
+      const equipment = document.getElementById('reg-equipment').value;
+      const goal = document.getElementById('reg-goal').value || 'Ganho de massa magra e força';
+      const diet = document.getElementById('reg-diet').value;
+      const skinType = document.getElementById('reg-skin').value;
+      const hairType = document.getElementById('reg-hair').value;
+      const daysAvailable = getSelectedDaysFromContainer('reg-days-group');
+
+      if (!name || name.length < 2) {
+        showAuthError('Informe seu nome (mínimo 2 caracteres).');
+        return;
+      }
+      if (!email || !email.includes('@')) {
+        showAuthError('Informe um e-mail válido.');
+        return;
+      }
+      if (!password || password.length < 6) {
+        showAuthError('A senha deve ter pelo menos 6 caracteres.');
+        return;
+      }
+      if (!age || age < 13 || age > 95) {
+        showAuthError('Informe uma idade válida entre 13 e 95 anos.');
+        return;
+      }
+      if (daysAvailable.length === 0) {
+        showAuthError('Selecione pelo menos 1 dia disponível para treinar.');
+        return;
+      }
+
+      const newUser = {
+        id: `user-${Date.now()}`,
+        name,
+        email,
+        password,
+        isDemo: false,
+        age,
+        level,
+        goal,
+        equipment,
+        daysAvailable,
+        diet,
+        skinType,
+        hairType,
+        routine: buildDefaultRoutine(daysAvailable, equipment),
+        hairChecks: {},
+        dailyLogs: {
+          [getTodayKey()]: { completedIds: [], actionsCount: 0 }
+        },
+        history: [
+          {
+            id: `act-${Date.now()}`,
+            timestamp: `${getTodayKey()} • Conta criada`,
+            pillar: 'Sistema',
+            label: `Perfil configurado (${level}, ${equipment}, Pele ${skinType}, Cabelo ${hairType})`
+          }
+        ]
+      };
+
+      usersDB[newUser.id] = newUser;
+      currentUser = newUser;
+      persistStorage();
+      activateAppShell();
+      showToast(`Conta criada para ${name}!`);
+    }
+
+    function enterDemoMode() {
+      currentUser = createDemoUser();
+      persistStorage();
+      activateAppShell();
+      showToast('Modo Convidado / Demo ativado com dados de exemplo.');
+    }
+
+    function logoutUser() {
+      persistStorage();
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      showToast('Sessão encerrada.');
+    }
+
+    function resetDemoOrLocalData() {
+      localStorage.removeItem(STORAGE_KEYS.USERS);
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      usersDB = {};
+      currentUser = null;
+      closeProfileModal();
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      renderDaySelector('reg-days-group', ['Seg', 'Ter', 'Qua', 'Qui', 'Sex']);
+      showToast('Dados locais limpos com sucesso.');
+    }
+
+    function activateAppShell() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      activeEquipmentFilter = currentUser?.equipment || 'Peso Corporal';
+      switchTab(activeTab || 'fitness');
+      renderAllViews();
+    }
+
+    // =====================================================================
+    // PROFILE MODAL HANDLERS
+    // =====================================================================
+    function openProfileModal() {
+      if (!currentUser) return;
+      document.getElementById('prof-name').value = currentUser.name;
+      document.getElementById('prof-age').value = currentUser.age;
+      document.getElementById('prof-level').value = currentUser.level;
+      document.getElementById('prof-equipment').value = currentUser.equipment;
+      document.getElementById('prof-diet').value = currentUser.diet;
+      const goalSelect = document.getElementById('prof-goal');
+      const hasGoalOption = Array.from(goalSelect.options).some(opt => opt.value === currentUser.goal);
+      if (!hasGoalOption && currentUser.goal) {
+        const customOpt = document.createElement('option');
+        customOpt.value = currentUser.goal;
+        customOpt.textContent = currentUser.goal;
+        goalSelect.appendChild(customOpt);
+      }
+      goalSelect.value = currentUser.goal || 'Ganho de massa magra e força';
+      document.getElementById('prof-skin').value = currentUser.skinType;
+      document.getElementById('prof-hair').value = currentUser.hairType;
+      renderDaySelector('prof-days-group', currentUser.daysAvailable || ['Seg', 'Ter', 'Qua', 'Qui', 'Sex']);
+      const modal = document.getElementById('profile-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById('profile-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveProfileModal(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const name = document.getElementById('prof-name').value.trim();
+      const age = parseInt(document.getElementById('prof-age').value, 10);
+      const level = document.getElementById('prof-level').value;
+      const equipment = document.getElementById('prof-equipment').value;
+      const diet = document.getElementById('prof-diet').value;
+      const goal = document.getElementById('prof-goal').value || currentUser.goal;
+      const skinType = document.getElementById('prof-skin').value;
+      const hairType = document.getElementById('prof-hair').value;
+      const daysAvailable = getSelectedDaysFromContainer('prof-days-group');
+      if (!name || name.length < 2) {
+        showToast('Informe um nome válido.', 'error');
+        return;
+      }
+      if (!age || age < 13 || age > 95) {
+        showToast('Informe uma idade entre 13 e 95 anos.', 'error');
+        return;
+      }
+      if (daysAvailable.length === 0) {
+        showToast('Escolha ao menos 1 dia de treino.', 'error');
+        return;
+      }
+
+      const prevEquip = currentUser.equipment;
+      const prevDays = JSON.stringify(currentUser.daysAvailable);
+
+      currentUser.name = name;
+      currentUser.age = age;
+      currentUser.level = level;
+      currentUser.equipment = equipment;
+      currentUser.diet = diet;
+      currentUser.goal = goal;
+      currentUser.skinType = skinType;
+      currentUser.hairType = hairType;
+      currentUser.daysAvailable = daysAvailable;
+
+      if (prevEquip !== equipment || prevDays !== JSON.stringify(daysAvailable)) {
+        currentUser.routine = buildDefaultRoutine(daysAvailable, equipment);
+      }
+
+      addHistoryEntry('Perfil', `Preferências atualizadas (${level}, ${equipment}, Pele ${skinType}, Cabelo ${hairType})`);
+      persistStorage();
+      closeProfileModal();
+      renderAllViews();
+      showToast('Preferências salvas com sucesso!');
+    }
+
+    // =====================================================================
+    // TAB & SUBTAB NAVIGATION
+    // =====================================================================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === tabName;
+        btn.className = btn.closest('header > div:first-child')
+          ? `nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              isCurrent ? 'bg-evolve-lime text-evolve-bg font-bold' : 'text-gray-400 hover:text-white'
+            }`
+          : `nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              isCurrent ? 'bg-evolve-lime text-evolve-bg font-bold' : 'bg-evolve-card text-gray-400 border border-evolve-border'
+            }`;
+      });
+    }
+
+    function switchFitnessSubtab(sub) {
+      const views = {
+        exercises: document.getElementById('fitness-view-exercises'),
+        routine: document.getElementById('fitness-view-routine'),
+        nutrition: document.getElementById('fitness-view-nutrition')
+      };
+      const btns = {
+        exercises: document.getElementById('fit-sub-exercises'),
+        routine: document.getElementById('fit-sub-routine'),
+        nutrition: document.getElementById('fit-sub-nutrition')
+      };
+
+      Object.keys(views).forEach(k => {
+        if (views[k]) views[k].classList.toggle('hidden', k !== sub);
+        if (btns[k]) {
+          btns[k].className = k === sub
+            ? 'px-4 py-2 rounded-xl text-xs font-bold bg-evolve-lime text-evolve-bg cursor-pointer'
+            : 'px-4 py-2 rounded-xl text-xs font-semibold bg-evolve-card text-gray-300 hover:text-white border border-evolve-border cursor-pointer';
+        }
+      });
+    }
+
+    function switchFaceSubtab(sub) {
+      const gymView = document.getElementById('face-view-gymface');
+      const skinView = document.getElementById('face-view-skincare');
+      const btnGym = document.getElementById('face-sub-gymface');
+      const btnSkin = document.getElementById('face-sub-skincare');
+
+      gymView.classList.toggle('hidden', sub !== 'gymface');
+      skinView.classList.toggle('hidden', sub !== 'skincare');
+
+      btnGym.className = sub === 'gymface'
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-evolve-lime text-evolve-bg cursor-pointer'
+        : 'px-4 py-2 rounded-xl text-xs font-semibold bg-evolve-card text-gray-300 hover:text-white border border-evolve-border cursor-pointer';
+
+      btnSkin.className = sub === 'skincare'
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-evolve-lime text-evolve-bg cursor-pointer'
+        : 'px-4 py-2 rounded-xl text-xs font-semibold bg-evolve-card text-gray-300 hover:text-white border border-evolve-border cursor-pointer';
+    }
+
+    // =====================================================================
+    // FITNESS & NUTRITION RENDERING
+    // =====================================================================
+    function selectMuscleGroup(muscle) {
+      selectedMuscle = muscle;
+      renderMuscleFilterPills();
+      updateAnatomicalMapHighlights();
+      renderExercisesForSelectedMuscle();
+    }
+
+    function setActiveEquipmentFilter(equip) {
+      activeEquipmentFilter = equip;
+      renderEquipmentFilterButtons();
+      renderExercisesForSelectedMuscle();
+    }
+
+    function renderEquipmentFilterButtons() {
+      document.querySelectorAll('.equip-filter-btn').forEach(btn => {
+        const mode = btn.getAttribute('data-equip-filter');
+        const active = mode === activeEquipmentFilter;
+        btn.className = `equip-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+          active
+            ? 'bg-evolve-lime text-evolve-bg font-bold'
+            : 'text-gray-400 hover:text-white'
+        }`;
+      });
+    }
+
+    function renderExercisesForSelectedMuscle() {
+      const container = document.getElementById('exercises-list-container');
+      const presEl = document.getElementById('exercises-level-prescription');
+      if (!container || !currentUser) return;
+
+      renderEquipmentFilterButtons();
+
+      const pres = LEVEL_PRESCRIPTIONS[currentUser.level] || LEVEL_PRESCRIPTIONS['Intermediário'];
+      if (presEl) presEl.textContent = `${currentUser.level} • ${activeEquipmentFilter}: ${pres.setsReps} • ${pres.rpe}`;
+
+      const list = getExercisesForMuscleAndEquipment(selectedMuscle, activeEquipmentFilter);
+      const dayOptions = DAYS_OF_WEEK.map(d => `<option value="${d}">${d}</option>`).join('');
+
+      container.innerHTML = list.map(ex => {
+        const isRecommendedEquip = ex.modes.includes(currentUser.equipment);
+        return `
+          <div class="bg-evolve-card border ${isRecommendedEquip ? 'border-evolve-lime/40' : 'border-evolve-border'} rounded-3xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row gap-4">
+              <div class="w-full sm:w-44 h-28 rounded-2xl bg-evolve-bg border border-evolve-border p-1.5 flex items-center justify-center shrink-0">
+                ${ex.svg}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="text-base font-bold text-white">${ex.name}</h4>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-evolve-bg border border-evolve-border text-evolve-sky">${ex.equipLabel}</span>
+                    <button type="button" onclick="setRestPreset(${ex.rest})" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-evolve-lime/15 text-evolve-lime border border-evolve-lime/30 hover:bg-evolve-lime/25 cursor-pointer">
+                      Descanso ${ex.rest}s
+                    </button>
+                  </div>
+                </div>
+                <p class="font-mono text-xs text-evolve-lime mt-1">${pres.setsReps} • ${pres.rpe} • <span class="text-gray-400">${ex.angleCue}</span></p>
+                <ol class="mt-2.5 space-y-1 text-xs text-gray-300 list-decimal list-inside">
+                  ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+                </ol>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-evolve-bg/90 border border-evolve-border text-xs text-gray-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="font-semibold text-evolve-sky">Adaptação / Alternativa:</span>
+                <span class="text-gray-300">${ex.homeAlt}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <select id="day-select-${ex.id}" class="px-2.5 py-1.5 rounded-xl bg-evolve-card border border-evolve-border text-xs text-white">
+                  ${dayOptions}
+                </select>
+                <button type="button" onclick="addExerciseToRoutine('${ex.id}')" class="px-3.5 py-1.5 rounded-xl bg-evolve-lime hover:bg-evolve-limeDark text-evolve-bg font-bold text-xs transition cursor-pointer">
+                  + Adicionar à Rotina
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addExerciseToRoutine(exerciseId) {
+      if (!currentUser) return;
+      const ex = EXERCISES_DB.find(e => e.id === exerciseId);
+      const sel = document.getElementById(`day-select-${exerciseId}`);
+      const day = sel ? sel.value : 'Seg';
+      if (!ex) return;
+
+      if (!currentUser.routine[day]) {
+        currentUser.routine[day] = { restDay: false, focus: ex.muscle, items: [] };
+      }
+      currentUser.routine[day].restDay = false;
+      currentUser.routine[day].items.push({
+        id: `rt-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        exerciseId: ex.id,
+        name: ex.name,
+        muscle: ex.muscle,
+        done: false
+      });
+
+      addHistoryEntry('Treino', `Adicionou "${ex.name}" em ${day}`);
+      persistStorage();
+      renderWeeklyRoutine();
+      renderProgressTab();
+      showToast(`"${ex.name}" adicionado a ${day}!`);
+    }
+
+    function regenerateRoutineFromProfile() {
+      if (!currentUser) return;
+      currentUser.routine = buildDefaultRoutine(currentUser.daysAvailable || ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'], currentUser.equipment);
+      addHistoryEntry('Treino', 'Rotina semanal regenerada conforme perfil');
+      persistStorage();
+      renderWeeklyRoutine();
+      renderProgressTab();
+      showToast('Rotina semanal atualizada conforme seu perfil!');
+    }
+
+    function toggleRoutineItemDone(day, itemId) {
+      if (!currentUser || !currentUser.routine[day]) return;
+      const item = currentUser.routine[day].items.find(i => i.id === itemId);
+      if (!item) return;
+      item.done = !item.done;
+
+      const log = ensureTodayLog(getTodayKey());
+      const taskKey = `routine-${item.id}`;
+      if (item.done) {
+        if (!log.completedIds.includes(taskKey)) log.completedIds.push(taskKey);
+        log.actionsCount = (log.actionsCount || 0) + 1;
+        addHistoryEntry('Treino', `Concluiu "${item.name}" (${day})`);
+        showToast(`Exercício concluído: ${item.name}`);
+      } else {
+        log.completedIds = log.completedIds.filter(k => k !== taskKey);
+        log.actionsCount = Math.max(0, (log.actionsCount || 0) - 1);
+        showToast(`Desmarcado: ${item.name}`);
+      }
+      persistStorage();
+      renderWeeklyRoutine();
+      renderProgressTab();
+    }
+
+    function removeRoutineItem(day, itemId) {
+      if (!currentUser || !currentUser.routine[day]) return;
+      currentUser.routine[day].items = currentUser.routine[day].items.filter(i => i.id !== itemId);
+      persistStorage();
+      renderWeeklyRoutine();
+      showToast('Exercício removido do dia.');
+    }
+
+    function toggleDayRestMode(day) {
+      if (!currentUser || !currentUser.routine[day]) return;
+      currentUser.routine[day].restDay = !currentUser.routine[day].restDay;
+      if (!currentUser.routine[day].restDay && currentUser.routine[day].items.length === 0) {
+        const sample = EXERCISES_DB.filter(e => e.muscle === 'Corpo Inteiro').slice(0, 2);
+        currentUser.routine[day].focus = 'Corpo Inteiro';
+        currentUser.routine[day].items = sample.map(ex => ({
+          id: `rt-${Date.now()}-${ex.id}`,
+          exerciseId: ex.id,
+          name: ex.name,
+          muscle: ex.muscle,
+          done: false
+        }));
+      }
+      persistStorage();
+      renderWeeklyRoutine();
+    }
+
+    function renderWeeklyRoutine() {
+      const grid = document.getElementById('weekly-routine-grid');
+      if (!grid || !currentUser) return;
+
+      grid.innerHTML = DAYS_OF_WEEK.map(day => {
+        const dayData = currentUser.routine[day] || { restDay: true, focus: 'Descanso', items: [] };
+        const doneCount = dayData.items.filter(i => i.done).length;
+        return `
+          <div class="bg-evolve-card border border-evolve-border rounded-3xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-evolve-border">
+                <div>
+                  <span class="font-mono text-xs font-extrabold text-evolve-lime">${day}</span>
+                  <h4 class="text-sm font-bold text-white">${dayData.restDay ? 'Descanso Ativo' : dayData.focus}</h4>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${!dayData.restDay ? `<span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-evolve-bg text-gray-300 border border-evolve-border">${doneCount}/${dayData.items.length}</span>` : ''}
+                  <button type="button" onclick="toggleDayRestMode('${day}')" class="px-2.5 py-1 rounded-lg bg-evolve-bg hover:bg-evolve-elevated border border-evolve-border text-[11px] text-gray-300 cursor-pointer">
+                    ${dayData.restDay ? 'Ativar Treino' : 'Descanso'}
+                  </button>
+                </div>
+              </div>
+
+              ${dayData.restDay
+                ? `<p class="text-xs text-gray-400 mt-3 leading-relaxed">Dia reservado para recuperação muscular, caminhada leve, mobilidade e sono de qualidade.</p>`
+                : `<div class="mt-3 space-y-2">
+                    ${dayData.items.map(it => `
+                      <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-evolve-bg border border-evolve-border">
+                        <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+                          <input type="checkbox" class="custom-check" ${it.done ? 'checked' : ''} onchange="toggleRoutineItemDone('${day}', '${it.id}')" />
+                          <div class="min-w-0">
+                            <p class="text-xs font-medium truncate ${it.done ? 'line-through text-gray-500' : 'text-white'}">${it.name}</p>
+                            <span class="text-[10px] font-mono text-gray-400">${it.muscle}</span>
+                          </div>
+                        </label>
+                        <button type="button" onclick="removeRoutineItem('${day}', '${it.id}')" class="text-[11px] text-gray-500 hover:text-red-400 px-1.5 cursor-pointer" title="Remover">✕</button>
+                      </div>
+                    `).join('')}
+                  </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNutritionTab() {
+      if (!currentUser) return;
+      const plan = NUTRITION_PLANS[currentUser.diet] || NUTRITION_PLANS['Equilibrada (Onívora)'];
+      const mealsGrid = document.getElementById('nutrition-meals-grid');
+      const recoveryList = document.getElementById('nutrition-recovery-list');
+      const macrosList = document.getElementById('nutrition-macros-list');
+      if (!mealsGrid || !recoveryList || !macrosList) return;
+      const todayLog = ensureTodayLog(getTodayKey());
+
+      const mealCards = [
+        { key: 'breakfast', title: 'Café da Manhã', tag: 'Energia Inicial', items: plan.breakfast },
+        { key: 'lunch', title: 'Almoço', tag: 'Base Principal', items: plan.lunch },
+        { key: 'snack', title: 'Lanche', tag: 'Praticidade & Saciedade', items: plan.snack },
+        { key: 'dinner', title: 'Jantar', tag: 'Recuperação Noturna', items: plan.dinner }
+      ];
+
+      mealsGrid.innerHTML = mealCards.map((m) => {
+        const taskId = `meal-${m.key}`;
+        const isChecked = todayLog.completedIds.includes(taskId);
+        return `
+          <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] text-evolve-lime uppercase">${m.tag} • ${currentUser.diet}</span>
+                <h4 class="text-base font-bold text-white">${m.title}</h4>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer bg-evolve-bg px-3 py-1.5 rounded-xl border border-evolve-border">
+                <input type="checkbox" class="custom-check" ${isChecked ? 'checked' : ''} onchange="toggleDailyTask('${taskId}', '${m.title} (${currentUser.diet})', 'Nutrição')" />
+                <span>Feito hoje</span>
+              </label>
+            </div>
+            <ul class="space-y-2 text-xs text-gray-300">
+              ${m.items.map((opt, i) => `
+                <li class="p-2.5 rounded-xl bg-evolve-bg border border-evolve-border">
+                  <span class="font-mono text-evolve-sky font-semibold mr-1.5">Opção ${i + 1}:</span>${opt}
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+
+      recoveryList.innerHTML = RECOVERY_FOODS.map(r => `
+        <div class="p-3 rounded-2xl bg-evolve-bg border border-evolve-border">
+          <div class="font-bold text-white">${r.title}</div>
+          <p class="text-gray-400 mt-0.5 leading-relaxed">${r.detail}</p>
+        </div>
+      `).join('');
+
+      macrosList.innerHTML = MACROS_GUIDE.map(mc => `
+        <div class="p-3 rounded-2xl bg-evolve-bg border border-evolve-border">
+          <div class="font-bold text-evolve-lime">${mc.title}</div>
+          <p class="text-gray-400 mt-0.5 leading-relaxed">${mc.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    // =====================================================================
+    // GYMFACE & SKINCARE RENDERING
+    // =====================================================================
+    function renderGymFaceAndSkincare() {
+      if (!currentUser) return;
+      const todayLog = ensureTodayLog(getTodayKey());
+
+      document.getElementById('face-profile-summary').textContent =
+        `Perfil ativo: Pele ${currentUser.skinType} • Rotinas práticas de Jawline, Área dos Olhos, Postura e Skincare diário.`;
+
+      // Jawline exercises
+      document.getElementById('gymface-jawline-list').innerHTML = GYMFACE_JAWLINE_EXERCISES.map(ex => {
+        const checked = todayLog.completedIds.includes(ex.id);
+        return `
+          <div class="p-4 rounded-2xl bg-evolve-bg border border-evolve-border space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="custom-check mt-0.5" ${checked ? 'checked' : ''} onchange="toggleDailyTask('${ex.id}', '${ex.title}', 'GymFace Jawline')" />
+                <div>
+                  <h4 class="text-sm font-bold text-white ${checked ? 'line-through text-gray-500' : ''}">${ex.title}</h4>
+                  <span class="font-mono text-[11px] text-evolve-lime">${ex.meta}</span>
+                </div>
+              </label>
+            </div>
+            <ol class="text-xs text-gray-300 space-y-1 list-decimal list-inside">
+              ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+            </ol>
+            <p class="text-[11px] text-gray-400 pt-1 border-t border-evolve-border/70">${ex.note}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Eye area exercises
+      document.getElementById('gymface-eyes-list').innerHTML = GYMFACE_EYE_EXERCISES.map(ex => {
+        const checked = todayLog.completedIds.includes(ex.id);
+        return `
+          <div class="p-4 rounded-2xl bg-evolve-bg border border-evolve-border space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="custom-check mt-0.5" ${checked ? 'checked' : ''} onchange="toggleDailyTask('${ex.id}', '${ex.title}', 'GymFace Olhos')" />
+                <div>
+                  <h4 class="text-sm font-bold text-white ${checked ? 'line-through text-gray-500' : ''}">${ex.title}</h4>
+                  <span class="font-mono text-[11px] text-evolve-sky">${ex.meta}</span>
+                </div>
+              </label>
+            </div>
+            <ol class="text-xs text-gray-300 space-y-1 list-decimal list-inside">
+              ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+            </ol>
+            <p class="text-[11px] text-gray-400 pt-1 border-t border-evolve-border/70">${ex.note}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Habits & Myths
+      document.getElementById('gymface-habits-list').innerHTML = GYMFACE_HABITS.map(h => `
+        <div class="p-3 rounded-2xl bg-evolve-bg border border-evolve-border">
+          <div class="font-bold text-white">${h.title}</div>
+          <p class="text-gray-400 mt-0.5 leading-relaxed">${h.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('gymface-myths-list').innerHTML = GYMFACE_MYTHS.map(m => `
+        <div class="p-3 rounded-2xl bg-evolve-bg border border-evolve-border space-y-1">
+          <div class="font-bold text-amber-300">${m.myth}</div>
+          <p class="text-gray-300 leading-relaxed">${m.truth}</p>
+        </div>
+      `).join('');
+
+      // Skincare Routine
+      const skinProf = SKINCARE_PROFILES[currentUser.skinType] || SKINCARE_PROFILES['Mista'];
+      document.getElementById('skincare-guide-banner').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs text-evolve-lime uppercase">Pele ${currentUser.skinType}</span>
+            <h3 class="text-lg font-bold text-white mt-0.5">Guia Personalizado de Skincare</h3>
+            <p class="text-xs text-gray-300 mt-1 leading-relaxed">${skinProf.summary}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-evolve-bg border border-evolve-border text-xs max-w-md">
+            <span class="font-mono text-[11px] text-evolve-sky block mb-0.5">ATIVOS & INGREDIENTES SUGERIDOS</span>
+            <span class="text-gray-300">${skinProf.ingredients}</span>
+          </div>
+        </div>
+      `;
+
+      const renderSkinList = (targetId, items, periodLabel) => {
+        document.getElementById(targetId).innerHTML = items.map(it => {
+          const checked = todayLog.completedIds.includes(it.id);
+          return `
+            <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-evolve-bg border border-evolve-border cursor-pointer">
+              <input type="checkbox" class="custom-check mt-0.5" ${checked ? 'checked' : ''} onchange="toggleDailyTask('${it.id}', '${it.step} (${periodLabel})', 'Skincare')" />
+              <div>
+                <div class="text-xs font-bold text-white ${checked ? 'line-through text-gray-500' : ''}">${it.step}</div>
+                <p class="text-[11px] text-gray-400 mt-0.5 leading-relaxed">${it.explain}</p>
+              </div>
+            </label>
+          `;
+        }).join('');
+      };
+
+      renderSkinList('skincare-morning-list', skinProf.morning, 'Manhã');
+      renderSkinList('skincare-night-list', skinProf.night, 'Noite');
+      renderSkinList('skincare-weekly-list', skinProf.weekly, 'Semanal');
+    }
+
+    // =====================================================================
+    // HAIRCARE RENDERING
+    // =====================================================================
+    function setUserHairType(hairType) {
+      if (!currentUser) return;
+      currentUser.hairType = hairType;
+      addHistoryEntry('Haircare', `Tipo de cabelo definido para ${hairType}`);
+      persistStorage();
+      renderHaircareTab();
+      showToast(`Perfil capilar atualizado: ${hairType}`);
+    }
+
+    function toggleHairSlotDone(slotId, label) {
+      if (!currentUser) return;
+      if (!currentUser.hairChecks) currentUser.hairChecks = {};
+      currentUser.hairChecks[slotId] = !currentUser.hairChecks[slotId];
+      const isNowDone = currentUser.hairChecks[slotId];
+
+      const log = ensureTodayLog(getTodayKey());
+      const taskKey = `hair-${slotId}`;
+      if (isNowDone) {
+        if (!log.completedIds.includes(taskKey)) log.completedIds.push(taskKey);
+        log.actionsCount = (log.actionsCount || 0) + 1;
+        addHistoryEntry('Haircare', `Concluiu ${label}`);
+        showToast(`Etapa concluída: ${label}`);
+      } else {
+        log.completedIds = log.completedIds.filter(k => k !== taskKey);
+        log.actionsCount = Math.max(0, (log.actionsCount || 0) - 1);
+        showToast(`Desmarcado: ${label}`);
+      }
+
+      persistStorage();
+      renderHaircareTab();
+      renderProgressTab();
+    }
+
+    function resetHairScheduleChecks() {
+      if (!currentUser) return;
+      currentUser.hairChecks = {};
+      persistStorage();
+      renderHaircareTab();
+      renderProgressTab();
+      showToast('Marcações do cronograma capilar resetadas.');
+    }
+
+    function renderHaircareTab() {
+      if (!currentUser) return;
+      const hType = currentUser.hairType || 'Ondulado';
+      const prof = HAIR_PROFILES[hType] || HAIR_PROFILES['Ondulado'];
+
+      document.getElementById('hair-profile-summary').textContent =
+        `Tipo de cabelo selecionado: ${hType} • Rotina de lavagem, hidratação, condicionamento, couro cabeludo e cronograma.`;
+
+      document.getElementById('hair-type-pills').innerHTML = ['Liso', 'Ondulado', 'Cacheado', 'Crespo'].map(t => {
+        const active = t === hType;
+        return `
+          <button type="button" onclick="setUserHairType('${t}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              active
+                ? 'bg-evolve-lime text-evolve-bg border-evolve-lime font-bold'
+                : 'bg-evolve-card text-gray-300 border-evolve-border hover:text-white'
+            }">${t}</button>
+        `;
+      }).join('');
+
+      const cards = [
+        { title: 'Frequência de Lavagem', text: prof.washFreq, accent: 'text-evolve-lime' },
+        { title: 'Hidratação', text: prof.hydration, accent: 'text-evolve-sky' },
+        { title: 'Condicionamento', text: prof.conditioning, accent: 'text-evolve-lime' },
+        { title: 'Couro Cabeludo', text: prof.scalp, accent: 'text-evolve-sky' },
+        { title: 'Redução de Danos', text: prof.damageTips, accent: 'text-amber-300' },
+        { title: 'Produtos & Ativos Sugeridos', text: prof.products, accent: 'text-evolve-lime' }
+      ];
+
+      document.getElementById('hair-overview-grid').innerHTML = cards.map(c => `
+        <div class="bg-evolve-card border border-evolve-border rounded-3xl p-5">
+          <div class="text-xs font-bold uppercase tracking-wider ${c.accent}">${c.title}</div>
+          <p class="text-xs text-gray-300 mt-2 leading-relaxed">${c.text}</p>
+        </div>
+      `).join('');
+
+      const checks = currentUser.hairChecks || {};
+      document.getElementById('hair-schedule-grid').innerHTML = HAIR_SCHEDULE_WEEKS.map(w => `
+        <div class="bg-evolve-bg border border-evolve-border rounded-2xl p-4 space-y-3">
+          <div class="font-mono text-xs font-bold text-white border-b border-evolve-border pb-2">${w.week}</div>
+          <div class="space-y-2">
+            ${w.slots.map(sl => {
+              const isDone = !!checks[sl.id];
+              return `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-evolve-card border border-evolve-border cursor-pointer">
+                  <input type="checkbox" class="custom-check mt-0.5" ${isDone ? 'checked' : ''} onchange="toggleHairSlotDone('${sl.id}', '${w.week} - ${sl.type}')" />
+                  <div>
+                    <div class="text-xs font-bold ${isDone ? 'line-through text-gray-500' : 'text-evolve-lime'}">${sl.day} • ${sl.type}</div>
+                    <p class="text-[11px] text-gray-400 mt-0.5">${sl.desc}</p>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =====================================================================
+    // PROGRESS TAB: STREAK, CHARTS, CALENDAR & HISTORY
+    // =====================================================================
+    function computeStreakDays() {
+      if (!currentUser || !currentUser.dailyLogs) return 0;
+      let streak = 0;
+      for (let i = 0; i < 365; i++) {
+        const key = getTodayKey(-i);
+        const log = currentUser.dailyLogs[key];
+        const count = log ? (log.actionsCount || (log.completedIds ? log.completedIds.length : 0)) : 0;
+        if (count > 0) {
+          streak++;
+        } else if (i === 0) {
+          // Today not yet logged doesn't immediately wipe yesterday's streak
+          continue;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function markTodayQuickCheckin() {
+      if (!currentUser) return;
+      const log = ensureTodayLog(getTodayKey());
+      const id = 'checkin-daily';
+      if (!log.completedIds.includes(id)) {
+        log.completedIds.push(id);
+        log.actionsCount = (log.actionsCount || 0) + 1;
+        addHistoryEntry('Progresso', 'Check-in diário de consistência registrado');
+        persistStorage();
+        renderProgressTab();
+        showToast('Check-in de hoje registrado!');
+      } else {
+        showToast('Check-in de hoje já foi registrado.');
+      }
+    }
+
+    function changeCalendarMonth(delta) {
+      calendarViewDate.setMonth(calendarViewDate.getMonth() + delta);
+      renderCalendarWidget();
+    }
+
+    function selectCalendarDay(key) {
+      selectedCalendarDateKey = key;
+      renderCalendarWidget();
+    }
+
+    function renderCalendarWidget() {
+      if (!currentUser) return;
+      const monthLabel = document.getElementById('calendar-month-label');
+      const daysGrid = document.getElementById('calendar-days-grid');
+      const detailBox = document.getElementById('calendar-selected-day-detail');
+      if (!monthLabel || !daysGrid || !detailBox) return;
+
+      const year = calendarViewDate.getFullYear();
+      const month = calendarViewDate.getMonth();
+      const monthName = calendarViewDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      monthLabel.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+      const firstDayOfMonth = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayKey = getTodayKey();
+      const logs = currentUser.dailyLogs || {};
+
+      let html = '';
+      for (let i = 0; i < firstDayOfMonth; i++) {
+        html += `<div class="h-9 rounded-xl bg-transparent"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(year, month, d);
+        const key = formatDateKey(dt);
+        const log = logs[key];
+        const count = log ? (log.actionsCount || (log.completedIds ? log.completedIds.length : 0)) : 0;
+        const isSelected = key === selectedCalendarDateKey;
+        const isToday = key === todayKey;
+
+        let bgClass = 'bg-evolve-bg text-gray-300 border-evolve-border hover:border-gray-500';
+        if (count >= 4) bgClass = 'bg-evolve-lime text-evolve-bg border-evolve-lime font-bold';
+        else if (count > 0) bgClass = 'bg-evolve-lime/25 text-evolve-lime border-evolve-lime/50 font-semibold';
+
+        if (isSelected) {
+          bgClass += ' ring-2 ring-evolve-sky';
+        }
+
+        html += `
+          <button type="button" onclick="selectCalendarDay('${key}')"
+            class="h-9 rounded-xl border text-xs flex flex-col items-center justify-center transition cursor-pointer ${bgClass}">
+            <span>${d}</span>
+            ${isToday ? '<span class="w-1 h-1 rounded-full bg-evolve-sky mt-0.5"></span>' : ''}
+          </button>
+        `;
+      }
+
+      daysGrid.innerHTML = html;
+
+      const selLog = logs[selectedCalendarDateKey];
+      const selCount = selLog ? (selLog.actionsCount || (selLog.completedIds ? selLog.completedIds.length : 0)) : 0;
+      const selItems = selLog && selLog.completedIds && selLog.completedIds.length > 0
+        ? selLog.completedIds.join(', ')
+        : 'Nenhuma tarefa registrada neste dia.';
+
+      detailBox.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-mono font-bold text-white">${selectedCalendarDateKey}</span>
+          <span class="font-mono text-evolve-lime font-semibold">${selCount} ação(ões)</span>
+        </div>
+        <p class="text-[11px] text-gray-400 mt-1 break-words">${selItems}</p>
+      `;
+    }
+
+    function renderProgressTab() {
+      if (!currentUser) return;
+      const streak = computeStreakDays();
+      const todayKey = getTodayKey();
+      const todayLog = ensureTodayLog(todayKey);
+      const todayCount = todayLog.actionsCount || (todayLog.completedIds ? todayLog.completedIds.length : 0);
+      const totalLogs = Object.values(currentUser.dailyLogs || {}).reduce((acc, l) => {
+        return acc + (l.actionsCount || (l.completedIds ? l.completedIds.length : 0));
+      }, 0);
+
+      // 7-day consistency
+      const last7 = [];
+      let sumPct = 0;
+      for (let i = 6; i >= 0; i--) {
+        const k = getTodayKey(-i);
+        const dObj = new Date();
+        dObj.setDate(dObj.getDate() - i);
+        const label = dObj.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+        const lg = currentUser.dailyLogs ? currentUser.dailyLogs[k] : null;
+        const c = lg ? (lg.actionsCount || (lg.completedIds ? lg.completedIds.length : 0)) : 0;
+        const pct = Math.min(100, Math.round((c / 5) * 100));
+        sumPct += pct;
+        last7.push({ key: k, label, count: c, pct });
+      }
+      const avg7 = Math.round(sumPct / 7);
+
+      document.getElementById('header-streak-badge').textContent = `${streak}d streak`;
+      document.getElementById('kpi-streak').textContent = `${streak} ${streak === 1 ? 'dia' : 'dias'}`;
+      document.getElementById('kpi-today-tasks').textContent = String(todayCount);
+      document.getElementById('kpi-weekly-avg').textContent = `${avg7}%`;
+      document.getElementById('kpi-total-logs').textContent = String(totalLogs);
+
+      // 7-day chart bars
+      document.getElementById('weekly-chart-container').innerHTML = last7.map(item => {
+        const barH = Math.max(8, item.pct);
+        return `
+          <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+            <span class="font-mono text-[10px] text-gray-400">${item.pct}%</span>
+            <div class="w-full max-w-[34px] rounded-t-xl bg-evolve-lime transition-all duration-300" style="height: ${barH}%;"></div>
+            <span class="font-mono text-[10px] text-gray-400 uppercase">${item.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Pillar bars
+      const routineItems = Object.values(currentUser.routine || {}).flatMap(d => d.items || []);
+      const routineDone = routineItems.filter(i => i.done).length;
+      const fitPct = routineItems.length > 0 ? Math.round((routineDone / routineItems.length) * 100) : 0;
+
+      const faceIds = [
+        ...GYMFACE_JAWLINE_EXERCISES.map(e => e.id),
+        ...GYMFACE_EYE_EXERCISES.map(e => e.id),
+        'sk-m-1', 'sk-m-2', 'sk-m-3', 'sk-n-1', 'sk-n-2'
+      ];
+      const faceDoneToday = faceIds.filter(id => (todayLog.completedIds || []).includes(id)).length;
+      const facePct = Math.min(100, Math.round((faceDoneToday / 5) * 100));
+
+      const totalHairSlots = HAIR_SCHEDULE_WEEKS.reduce((acc, w) => acc + w.slots.length, 0);
+      const hairDoneCount = Object.values(currentUser.hairChecks || {}).filter(Boolean).length;
+      const hairPct = totalHairSlots > 0 ? Math.round((hairDoneCount / totalHairSlots) * 100) : 0;
+
+      const pillars = [
+        { name: 'Fitness & Rotina Semanal', pct: fitPct, color: 'bg-evolve-lime', meta: `${routineDone}/${routineItems.length} exercícios` },
+        { name: 'GymFace & Skincare (Hoje)', pct: facePct, color: 'bg-evolve-sky', meta: `${faceDoneToday} etapas hoje` },
+        { name: 'Haircare (Cronograma 4 Sem.)', pct: hairPct, color: 'bg-emerald-400', meta: `${hairDoneCount}/${totalHairSlots} etapas` }
+      ];
+
+      document.getElementById('pillars-progress-bars').innerHTML = pillars.map(p => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-white">${p.name}</span>
+            <span class="font-mono text-gray-300">${p.pct}% <span class="text-gray-500">(${p.meta})</span></span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-evolve-bg border border-evolve-border overflow-hidden">
+            <div class="h-full ${p.color} transition-all duration-300" style="width: ${p.pct}%;"></div>
+          </div>
+        </div>
+      `).join('');
+
+      renderCalendarWidget();
+
+      // History list
+      const history = currentUser.history || [];
+      document.getElementById('history-count-badge').textContent = String(history.length);
+      const histContainer = document.getElementById('activity-history-list');
+
+      if (history.length === 0) {
+        histContainer.innerHTML = `<p class="text-xs text-gray-500 py-6 text-center">Nenhuma atividade registrada ainda.</p>`;
+      } else {
+        histContainer.innerHTML = history.map(h => `
+          <div class="p-3 rounded-2xl bg-evolve-bg border border-evolve-border flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-evolve-lime/15 text-evolve-lime font-semibold">${h.pillar}</span>
+                <span class="font-mono text-[10px] text-gray-500">${h.timestamp}</span>
+              </div>
+              <p class="text-xs text-gray-200 mt-1">${h.label}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =====================================================================
+    // REST TIMER CONTROLS
+    // =====================================================================
+    function formatSecondsMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const displayEl = document.getElementById('timer-display');
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+      const statusEl = document.getElementById('timer-status-label');
+      if (displayEl) displayEl.textContent = formatSecondsMMSS(timerRemainingSec);
+      if (toggleBtn) toggleBtn.textContent = timerRunning ? 'Pausar' : 'Iniciar';
+      if (statusEl) {
+        statusEl.textContent = timerRunning ? 'CONTANDO' : (timerRemainingSec === 0 ? 'CONCLUÍDO' : 'PRONTO');
+      }
+    }
+
+    function setRestPreset(sec) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerTotalSec = sec;
+      timerRemainingSec = sec;
+      updateTimerUI();
+      showToast(`Timer ajustado para ${sec}s`);
+    }
+
+    function toggleRestTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        updateTimerUI();
+      } else {
+        if (timerRemainingSec <= 0) timerRemainingSec = timerTotalSec;
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          timerRemainingSec--;
+          if (timerRemainingSec <= 0) {
+            timerRemainingSec = 0;
+            clearInterval(timerInterval);
+            timerRunning = false;
+            updateTimerUI();
+            showToast('Tempo de descanso concluído!');
+          } else {
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetRestTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerRemainingSec = timerTotalSec;
+      updateTimerUI();
+    }
+
+    // =====================================================================
+    // MASTER RENDER & INIT
+    // =====================================================================
+    function renderAllViews() {
+      if (!currentUser) return;
+      document.getElementById('header-user-meta').textContent =
+        `${currentUser.name} • ${currentUser.level} • ${currentUser.equipment}`;
+
+      document.getElementById('fitness-profile-summary').textContent =
+        `${currentUser.age} anos • Nível ${currentUser.level} • ${currentUser.equipment} • Objetivo: ${currentUser.goal}`;
+
+      renderMuscleFilterPills();
+      updateAnatomicalMapHighlights();
+      renderExercisesForSelectedMuscle();
+      renderWeeklyRoutine();
+      renderNutritionTab();
+      renderGymFaceAndSkincare();
+      renderHaircareTab();
+      renderProgressTab();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      renderDaySelector('reg-days-group', ['Seg', 'Ter', 'Qua', 'Qui', 'Sex']);
+      updateTimerUI();
+
+      try {
+        const rawSession = localStorage.getItem(STORAGE_KEYS.SESSION);
+        if (rawSession) {
+          const sess = JSON.parse(rawSession);
+          if (sess.isDemo && sess.demoSnapshot) {
+            currentUser = sess.demoSnapshot;
+            activateAppShell();
+            return;
+          }
+          if (sess.userId && usersDB[sess.userId]) {
+            currentUser = usersDB[sess.userId];
+            activateAppShell();
+            return;
+          }
+        }
+      } catch (e) {
+        currentUser = null;
+      }
+    });
+  </script>
+</body>
+</html>
